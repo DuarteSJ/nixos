@@ -63,7 +63,6 @@
         readonly property color glassEdge: Qt.rgba(1, 1, 1, 0.10)
 
         readonly property string terminal: "${vars.terminal}"
-        readonly property var persistentWorkspaces: ${builtins.toJSON config.monitors.workspaces}
 
         function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a); }
         // Run a command (argv list or a single string) in a new terminal.

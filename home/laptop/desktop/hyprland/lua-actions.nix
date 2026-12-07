@@ -21,17 +21,6 @@
       return g or 0
     end)()'';
 
-  # Inner gap as a fraction of the outer one, from the configured pair, so
-  # stepping the gaps keeps a custom inner gap in proportion (and lands
-  # exactly on it again at the configured outer gap).  Half when the outer
-  # gap is 0 and there is no ratio to keep.
-  innerRatio = let
-    inherit (baseline.general) gaps_in gaps_out;
-  in
-    if gaps_out == 0
-    then 0.5
-    else gaps_in / (gaps_out * 1.0);
-
 in {
   # Animation toggle (Super+/): animations off and back on, nothing else.
   # State lives in the closure upvalue; a config reload starts it again from
@@ -47,18 +36,14 @@ in {
     end)()'';
 
   # Gap +/- : read live value, step, clamp at 0, write back.  The inner gap
-  # follows at the configured inner:outer ratio; rounding drops to 0 with the
-  # gaps, so flush windows get square corners.
+  # follows at half the outer one.  (The look starts flush, at 0.)
   inherit
     (let
       mk = delta:
         inline ''
           function()
             local out = math.max(0, ${gapsOutNum} + ${toString delta})
-            hl.config({
-              general    = { gaps_out = out, gaps_in = math.floor(out * ${toLua innerRatio} + 0.5) },
-              decoration = { rounding = out > 0 and ${toString baseline.decoration.rounding} or 0 },
-            })
+            hl.config({ general = { gaps_out = out, gaps_in = math.floor(out / 2 + 0.5) } })
           end'';
     in {
       incGaps = mk 2;

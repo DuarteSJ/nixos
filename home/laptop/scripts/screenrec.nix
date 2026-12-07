@@ -20,7 +20,7 @@
         # Drive the dashboard's REC chip.  Best effort: the shell may not be
         # running, and recording must never hang on it.  (A restarted shell
         # asks pgrep whether wf-recorder is running; no state file.)
-        bar_rec() {
+        shell_rec() {
           timeout 2 qs -c shell ipc call rec "$1" >/dev/null 2>&1 || true
         }
 
@@ -31,7 +31,7 @@
         # that one is gone.
         if pgrep -x wf-recorder >/dev/null; then
           pkill -x wf-recorder
-          bar_rec stop
+          shell_rec stop
           exit 0
         fi
 
@@ -69,7 +69,7 @@
         # output going away, a failed start -- clear the REC chip.  If this
         # script is killed, stop the recorder too (SIGTERM, like the toggle;
         # wf-recorder finalizes the file) rather than leave it running unseen.
-        trap 'bar_rec stop' EXIT
+        trap 'shell_rec stop' EXIT
         trap 'kill -TERM "$pid" 2>/dev/null || true' INT TERM HUP
 
         # Give wf-recorder a moment to fail before lighting the chip (a
@@ -79,7 +79,7 @@
           echo "screenrec: wf-recorder failed to start" >&2
           exit 1
         fi
-        bar_rec start
+        shell_rec start
 
         # Stay until the recorder exits (wait returns early on a trapped
         # signal, hence the loop).

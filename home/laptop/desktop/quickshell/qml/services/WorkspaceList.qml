@@ -4,16 +4,14 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 
-// The workspaces worth showing (the peek, the dashboard): the configured set
-// (monitors.workspaces) always, plus any other non-special workspace that
-// currently exists.
+// The workspaces worth showing (the peek, the dashboard): the ones in use,
+// i.e. with windows, plus each monitor's current one (`active`) even when
+// empty.  Special workspaces (negative ids) never show.
 Singleton {
-    readonly property var ids: {
-        const set = new Set(Theme.persistentWorkspaces);
-        for (const ws of Hyprland.workspaces.values)
-            if (ws.id > 0) set.add(ws.id);
-        return Array.from(set).sort((a, b) => a - b);
-    }
+    readonly property var ids: Hyprland.workspaces.values
+        .filter(ws => ws.id > 0 && (ws.active || ws.toplevels.values.length > 0))
+        .map(ws => ws.id)
+        .sort((a, b) => a - b)
 
     function byId(id) {
         return Hyprland.workspaces.values.find(w => w.id === id) ?? null;

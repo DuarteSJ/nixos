@@ -234,8 +234,8 @@ in {
       type = types.listOf types.int;
       default = [1 2 3 4];
       description = ''
-        The workspace set always shown (workspace peek, dashboard).  Profiles
-        normally pin exactly this set to whichever output is primary.
+        The workspace set profiles pin to monitors: normally exactly this
+        set to whichever output is primary.
       '';
     };
 

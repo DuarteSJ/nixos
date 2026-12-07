@@ -8,7 +8,9 @@ import Quickshell.Bluetooth
 
 // System state shared by the dashboard's status panels and the lock screen:
 // one poll, one set of derived values.
-//   CPU / memory / CPU temperature / battery  read from procfs + sysfs every 3 s
+//   CPU / memory / CPU temperature / battery  read from procfs + sysfs every 3 s,
+//                                              only while something shows them
+//                                              (`wanted`: dashboard, lock screen)
 //   brightness                                 brightnessctl, on demand (refreshBrightness)
 //   network devices, bluetooth adapter         derived from the Quickshell services
 Singleton {
@@ -19,20 +21,27 @@ Singleton {
     property var cpuPrev: [0, 0]          // idle, total from the last poll
     property int memPct: 0
     property int tempC: 0
-    // Running average for the icon: the package temperature spikes past
-    // 90 C for a moment on short bursts, and a single sample would flash
-    // the chip red.  ~15 s to settle at a 3 s poll.
-    property real tempSmooth: 0
     property int batPct: -1               // -1 = no battery
     property string batStatus: "none"
     readonly property bool charging: batStatus === "Charging"
     readonly property bool plugged: batStatus === "Full" || batStatus === "Not charging"
 
+    readonly property bool wanted: Shell.dashboard || Shell.locked || Shell.lockPreview
+
+    // Reads at once when something starts showing the numbers, then every
+    // 3 s.  CPU % is a difference of two readings, and the last one may be
+    // from long ago: start the pair over, and take its second reading
+    // after 0.5 s instead of 3.
     Timer {
         interval: 3000
-        running: true
+        running: s.wanted
         repeat: true
         triggeredOnStart: true
+        onRunningChanged: {
+            if (!running) return;
+            s.cpuPrev = [0, 0];
+            cpuAgain.restart();
+        }
         onTriggered: {
             meminfo.reload();
             stat.reload();
@@ -41,6 +50,7 @@ Singleton {
             batStat.reload();
         }
     }
+    Timer { id: cpuAgain; interval: 500; onTriggered: stat.reload() }
 
     FileView {
         id: meminfo
@@ -78,12 +88,8 @@ Singleton {
         id: tempFile
         path: ""
         printErrors: false
-        onLoaded: s.setTemp(parseInt(text()) || 0)
-        onLoadFailed: s.setTemp(0)
-    }
-    function setTemp(milli) {
-        tempC = Math.round(milli / 1000);
-        tempSmooth = tempSmooth === 0 ? tempC : tempSmooth * 0.75 + tempC * 0.25;
+        onLoaded: s.tempC = Math.round((parseInt(text()) || 0) / 1000)
+        onLoadFailed: s.tempC = 0
     }
 
     FileView {
