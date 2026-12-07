@@ -3,7 +3,7 @@
     isNormalUser = true;
     description = "Duarte S. Jose";
     shell = pkgs.zsh;
-    # Host-only groups (gamemode, uinput) are added by the host that creates
+    # Host-only groups (e.g. gamemode) are added by the host that creates
     # them.
     extraGroups = ["wheel" "networkmanager"];
   };

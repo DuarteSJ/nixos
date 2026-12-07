@@ -21,13 +21,8 @@
     gamemode.enable = true;
   };
 
-  # bonk-reroll (home/laptop/apps/bonk-reroll) presses quick reset through a virtual
-  # keyboard. (Reading Megabonk's memory needs no sysctl: the game opts in to
-  # being traced itself, verified with ptrace_scope = 1.)
-  hardware.uinput.enable = true;
-
-  # Groups created by gamemode and uinput above.
-  users.users.duartesj.extraGroups = ["gamemode" "uinput"];
+  # Group created by gamemode above.
+  users.users.duartesj.extraGroups = ["gamemode"];
 
   services.printing.enable = true;
 

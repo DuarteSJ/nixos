@@ -1,5 +1,5 @@
 # Quickshell desktop shell: top bar, session menu, app launcher, lock screen,
-# notification daemon and brightness pop-up (replaces waybar, rofi,
+# notification daemon and volume/brightness pop-up (replaces waybar, rofi,
 # dunst and hyprlock).  QML lives in ./qml (one folder per area, imported as
 # `qs.<folder>`); only services/Theme.qml is generated, from
 # the palette and vars, so the shell never hardcodes a colour.

@@ -1,12 +1,14 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Services.Pipewire
 import qs.services
 import qs.components
 
-// Brightness pop-up that slides up from the bottom edge, pinged over IPC by
-// the brightness keys (qs -c shell ipc call osd brightness).  Volume has
-// none: the bar's volume module shows it.
+// Volume / brightness pop-up that slides up from the bottom edge.  Volume
+// reacts to PipeWire on its own (keys, bar scroll, pavucontrol alike);
+// brightness is pinged over IPC by the brightness keys
+// (qs -c shell ipc call osd brightness).
 PanelWindow {
     id: osd
 
@@ -32,6 +34,23 @@ PanelWindow {
             osd.brightnessPending = false;
             osd.flash(v < 0.5 ? "brightness_5" : "brightness_7", v);
         }
+    }
+
+    // Ignore the burst of change signals while PipeWire binds at startup.
+    property bool armed: false
+    Timer { running: true; interval: 1500; onTriggered: osd.armed = true }
+
+    PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
+    Connections {
+        target: Pipewire.defaultAudioSink?.audio ?? null
+        function onVolumeChanged() { osd.fromSink(); }
+        function onMutedChanged() { osd.fromSink(); }
+    }
+    function fromSink() {
+        const a = Pipewire.defaultAudioSink?.audio;
+        if (!a || !armed) return;
+        flash(a.muted ? "volume_off" : a.volume < 0.34 ? "volume_mute" : a.volume < 0.67 ? "volume_down" : "volume_up",
+              a.muted ? 0 : a.volume);
     }
 
     screen: Shell.focusedScreen
