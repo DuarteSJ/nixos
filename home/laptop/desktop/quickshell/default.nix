@@ -1,11 +1,10 @@
-# Quickshell desktop shell: wallpaper (water), top bar, session menu, app
-# launcher, lock screen, notification daemon and volume/brightness pop-up
-# (replaces hyprpaper, waybar, rofi, dunst and hyprlock).  QML lives in
-# ./qml (one folder per area, imported as `qs.<folder>`); only
-# services/Theme.qml is generated, from the palette and vars, so the shell
-# never hardcodes a colour.
+# Quickshell desktop shell: wallpaper (water), dashboard, workspace peek,
+# session menu, app launcher, lock screen, notification daemon and
+# volume/brightness pop-up (replaces hyprpaper, waybar, rofi, dunst and
+# hyprlock).  QML lives in ./qml (one folder per area, imported as
+# `qs.<folder>`); only services/Theme.qml is generated, from the palette
+# and vars, so the shell never hardcodes a colour.
 #
-#   qs -c shell ipc call bar     toggle|reveal|hide|focusOn|focusOff   ("show" is swallowed by the qs CLI)
 #   qs -c shell ipc call session toggle|open
 #   qs -c shell ipc call launcher toggle
 #   qs -c shell ipc call dashboard toggle
@@ -13,6 +12,9 @@
 #   qs -c shell ipc call rec     start|stop
 #   qs -c shell ipc call lock    lock|preview   (preview: same screen, no lock)
 #   qs -c shell ipc call wallpaper toggle    (static / animated water)
+#
+# The workspace peek is not IPC: Hyprland sends it `hl.dsp.event` custom
+# events on Super down/up (services/Shell.qml, hyprland/keybinds.nix).
 {
   config,
   lib,
@@ -50,16 +52,9 @@
 
         readonly property string font: "${vars.font.name}"
         readonly property int fontSize: 15
-        readonly property int barFontSize: 16
         readonly property int notifFontSize: 17
         readonly property string iconFont: "Material Symbols Rounded"
 
-        readonly property int barHeight: 27
-        // Bar module groups.  Flush with the top/left/right screen edges, so
-        // only corners on no edge round (Group.qml: left = bottom-right,
-        // centre = both bottom, right = bottom-left), and they want a
-        // different weight than a free-floating window (radius below).
-        readonly property int barRadius: 8
         readonly property int radius: ${toString vars.rounding}
 
         // Surfaces inside panels: fields, chips, highlighted rows.
@@ -92,7 +87,7 @@ in {
 
   systemd.user.services.quickshell = {
     Unit = {
-      Description = "Quickshell desktop shell (bar, launcher, notifications, session menu)";
+      Description = "Quickshell desktop shell (wallpaper, dashboard, launcher, notifications, session menu)";
       PartOf = ["graphical-session.target"];
       After = ["graphical-session.target"];
       X-Restart-Triggers = ["${shellDir}"];

@@ -9,7 +9,6 @@
   inline,
   baseline,
   monitorManager,
-  qsIpc,
 }: let
   toLua = lib.generators.toLua {multiline = false;};
 
@@ -33,27 +32,17 @@
     then 0.5
     else gaps_in / (gaps_out * 1.0);
 
-  # Focus mode: the baseline without animations.  Same keys as the baseline,
-  # so hl.config(BASELINE) undoes it completely.
-  focus = lib.recursiveUpdate baseline {animations.enabled = false;};
 in {
-  # Productivity toggle: persistent state lives in the closure upvalue, config
-  # applied natively via hl.config — no /tmp, no subprocess, no hyprctl eval.
-  # Off re-applies BASELINE, the same table the static config block in
-  # default.nix is built from.
-  prodToggle = inline ''
+  # Animation toggle (Super+/): animations off and back on, nothing else.
+  # State lives in the closure upvalue; a config reload starts it again from
+  # the baseline (on).
+  animToggle = inline ''
     (function()
-      local BASELINE = ${toLua baseline}
-      local FOCUS    = ${toLua focus}
-      local on = false
+      local on = ${toLua baseline.animations.enabled}
       return function()
         on = not on
-        hl.config(on and FOCUS or BASELINE)
-        -- focusOn/focusOff, not hide/reveal: focus mode hides the bar on top of
-        -- Super+B rather than overwriting it.  A reload resets `on` to false
-        -- and the config to baseline; the startup sequence in default.nix
-        -- sends `focusOff` to match.
-        hl.exec_cmd("${qsIpc} bar " .. (on and "focusOn" or "focusOff"))
+        hl.config({ animations = { enabled = on } })
+        notify({ r = "animations", t = 1500, u = "low" }, "Animations", on and "On" or "Off")
       end
     end)()'';
 

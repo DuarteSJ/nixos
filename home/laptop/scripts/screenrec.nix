@@ -17,7 +17,7 @@
       text = ''
         VIDEOS_DIR="$HOME/Videos/screenrec"
 
-        # Drive the bar's REC chip.  Best effort: the shell may not be
+        # Drive the dashboard's REC chip.  Best effort: the shell may not be
         # running, and recording must never hang on it.  (A restarted shell
         # asks pgrep whether wf-recorder is running; no state file.)
         bar_rec() {

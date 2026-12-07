@@ -13,7 +13,13 @@
   # Media keys: Spotify while it runs, else whatever player there is.  Bare
   # `playerctl` takes the first player, often a browser tab (WhatsApp Web).
   media = "playerctl --player=spotify,%any";
-  inherit (luaActions) prodToggle incGaps decGaps cursorZoom cycleLayout cycleWindowMode monitorStatus;
+  peekOpts = {
+    non_consuming = true;
+    transparent = true;
+    ignore_mods = true;
+    locked = true;
+  };
+  inherit (luaActions) animToggle incGaps decGaps cursorZoom cycleLayout cycleWindowMode monitorStatus;
 
   # 1..10 → keys 1..9,0; SUPER+N focus, SUPER+SHIFT+N move
   numWsBinds = lib.flatten (lib.genList (i: let
@@ -141,10 +147,9 @@ in
   ++ mediaBinds # #4 generated media/volume/brightness binds
   ++ [
     # Misc execs
-    (kb (modKey "B") (exec "${qs} bar toggle"))
     (kb (modKey "N") (exec "${lib.getExe toggleMic}"))
     (kb (modShiftKey "P") (exec "${qs} session toggle"))
-    (kb (modKey "W") (exec "${qs} dashboard toggle")) # all status panels
+    (kb (modKey "W") (exec "${qs} dashboard toggle")) # dashboard: clock, workspaces, status panels
     (kb (modShiftKey "N") (exec "${qs} wallpaper toggle")) # static / animated wallpaper
     (kb (modKey "X") (exec "hyprshot -z -m region"))
     (kb (modShiftKey "X") (exec "screenrec"))
@@ -153,8 +158,22 @@ in
     # Cursor magnifier: SUPER+scroll (step 0.5, clamp 1..3)
     (kb (modKey "mouse_down") cursorZoom.zoomIn)
     (kb (modKey "mouse_up") cursorZoom.zoomOut)
-    (kb (modKey "slash") prodToggle) # #1 inline Lua closure
-
+    (kb (modKey "slash") animToggle) # animations off / on
+  ]
+  # Workspace peek: Super down/up as Hyprland custom events (Shell.qml
+  # shows the strip after a short hold).  A lost release leaves the strip
+  # stuck on screen, hence most of the flags:
+  #   non_consuming  apps still see Super
+  #   transparent    a Super+key bind firing (Super+2) would otherwise
+  #                  "shadow" every bind on a key still held, Super_L
+  #                  included, and its release would never fire
+  #   ignore_mods    the release fires even with Shift still held
+  #   locked         ...and under the lock screen
+  ++ lib.concatMap (key: [
+    (kbo (bareKey key) (inline ''hl.dsp.event("peek:down")'') peekOpts)
+    (kbo (bareKey key) (inline ''hl.dsp.event("peek:up")'') (peekOpts // {release = true;}))
+  ]) ["Super_L" "Super_R"]
+  ++ [
     # Swap windows
     (kb (modShiftKey "h") (swapDir "left"))
     (kb (modShiftKey "j") (swapDir "down"))

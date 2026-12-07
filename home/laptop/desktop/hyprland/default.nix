@@ -12,13 +12,12 @@
 
   toLua = lib.generators.toLua {multiline = false;};
 
-  # The look a config load starts from, and what focus mode (prodToggle in
-  # lua-actions.nix) restores when switched off: flush windows (no gaps,
-  # square corners, a quiet border), inactive windows dimmed.  Focus mode
-  # keeps all of that and only drops the animations (and hides the bar).
+  # The look a config load starts from: flush windows (no gaps, square
+  # corners, a quiet border), inactive windows dimmed, animations on
+  # (Super+/, animToggle in lua-actions.nix, switches them off and back).
   # Rendered into the static `config` block below AND handed to lua-actions
-  # as a Lua table, so the two can't drift.  Everything focus mode or the
-  # gap keys touch must be here.
+  # as a Lua table, so the two can't drift.  Everything the animation
+  # toggle or the gap keys touch must be here.
   baseline = {
     animations.enabled = true;
     general = {
@@ -64,7 +63,7 @@
   qsIpc = "${lib.getExe' pkgs.quickshell "qs"} -c shell ipc call";
 
   luaActions = import ./lua-actions.nix {
-    inherit lib inline baseline monitorManager qsIpc;
+    inherit lib inline baseline monitorManager;
   };
 
   bind = import ./keybinds.nix {
@@ -112,16 +111,11 @@
 
   # Runs once per config load, after every topLevel has defined its pieces.
   # Monitors are not up yet while the config is first parsed, hence the
-  # delay.  ONE timer, so the order is the order of the lines, not a race
-  # between timeouts:
-  #   1. monitor profile match (geometry/workspaces/disables; also arms the
-  #      monitor manager's settling-window close),
-  #   2. a load reset prodToggle and the config to baseline; bring the bar's
-  #      focus-mode hide in line (harmless before Quickshell is up).
+  # delay: monitor profile match (geometry/workspaces/disables; also arms
+  # the monitor manager's settling-window close).
   startup = ''
     keep(hl.timer(function()
       _G.hlMonitorFirstPass()
-      hl.exec_cmd("${qsIpc} bar focusOff")
     end, { timeout = 500, type = "oneshot" }))
   '';
 in {
@@ -283,18 +277,18 @@ in {
       # ---------------------------------------------------------------
       # Window rules
       # ---------------------------------------------------------------
-      # Quickshell drawers attached to the bar animate themselves (they grow out of the
-      # bar); Hyprland's own layer fade would fight it.
       layer_rule = [
         {
           _args = [
-            {
-              match = {namespace = "^qs-attached$";};
-              no_anim = true;
-            }
             # The wallpaper (Wallpaper.qml) should just be there, not fade in.
             {
               match = {namespace = "^qs-wallpaper$";};
+              no_anim = true;
+            }
+            # The workspace peek and the dashboard fade themselves; Hyprland's
+            # own layer fade would only add lag on top.
+            {
+              match = {namespace = "^qs-(peek|dashboard)$";};
               no_anim = true;
             }
           ];

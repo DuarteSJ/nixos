@@ -2,7 +2,8 @@ import QtQuick
 import Quickshell
 import qs.services
 
-// Month calendar for the clock drawer (Monday first, today highlighted).
+// Month calendar for the dashboard (Monday first, today highlighted).  No
+// clock or date header: the dashboard shows those above it.
 Item {
     id: cal
 
@@ -13,35 +14,12 @@ Item {
     readonly property int month: today.getMonth()
     readonly property int lead: (new Date(year, month, 1).getDay() + 6) % 7
     readonly property int days: new Date(year, month + 1, 0).getDate()
-    readonly property real wantedHeight: col.implicitHeight + 30
+    readonly property real wantedHeight: col.implicitHeight
 
     Column {
         id: col
-        anchors { top: parent.top; horizontalCenter: parent.horizontalCenter; topMargin: 14 }
+        anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
         spacing: 10
-
-        Row {
-            anchors.horizontalCenter: parent.horizontalCenter
-            spacing: 10
-            Text {
-                text: Qt.formatDateTime(cal.today, "HH:mm")
-                color: Theme.fgBright
-                font { family: Theme.font; pixelSize: 30; bold: true }
-            }
-            Column {
-                anchors.verticalCenter: parent.verticalCenter
-                Text {
-                    text: Qt.formatDateTime(cal.today, "dddd")
-                    color: Theme.accent
-                    font { family: Theme.font; pixelSize: Theme.fontSize - 2; bold: true }
-                }
-                Text {
-                    text: Qt.formatDateTime(cal.today, "d MMMM yyyy")
-                    color: Theme.muted
-                    font { family: Theme.font; pixelSize: Theme.fontSize - 3 }
-                }
-            }
-        }
 
         Grid {
             anchors.horizontalCenter: parent.horizontalCenter

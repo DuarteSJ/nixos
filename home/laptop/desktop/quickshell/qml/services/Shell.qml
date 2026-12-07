@@ -7,13 +7,10 @@ import Quickshell.Hyprland
 
 // Shell-wide UI state, flipped over IPC (see shell.qml).
 Singleton {
-    property bool barVisible: true       // Super+B
-    property bool focusMode: false       // focus mode (Super+/) hides it too
-    readonly property bool barShown: barVisible && !focusMode
     property bool sessionOpen: false
     property bool launcherOpen: false
     property bool recording: false
-    property bool dashboard: false       // every status panel open (Super+W)
+    property bool dashboard: false       // the dashboard is open (Super+W)
     property string dashboardScreen: ""  // ...on this monitor (focused at toggle)
     property bool locked: false          // real session lock (LockScreen.qml)
     property bool lockPreview: false     // the same screen, no lock
@@ -29,6 +26,23 @@ Singleton {
         path: Quickshell.statePath("wallpaper-mode")
         printErrors: false
         onLoaded: wallpaperStatic = text().trim() === "static"
+    }
+
+    // Workspace peek (WorkspacePeek.qml): shown while Super is held.  Hyprland
+    // binds Super down/up to `hl.dsp.event("peek:down"/"peek:up")`, which
+    // arrive here as `custom` events on its event socket: no process per
+    // keypress.  Only after `peekDelay` ms of holding, so quick shortcuts
+    // (Super+Q, Super+2...) don't flash it.
+    readonly property int peekDelay: 200
+    property bool peek: false
+    Timer { id: peekTimer; interval: peekDelay; onTriggered: peek = true }
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) {
+            if (event.name !== "custom") return;
+            if (event.data === "peek:down") { if (!peek) peekTimer.restart(); }
+            else if (event.data === "peek:up") { peekTimer.stop(); peek = false; }
+        }
     }
 
     // Screen of the focused Hyprland monitor (popups open there).

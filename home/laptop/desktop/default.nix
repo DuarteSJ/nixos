@@ -1,5 +1,5 @@
 # Graphical session: Hyprland (compositor, monitors), the quickshell desktop
-# shell (wallpaper, bar, launcher, notifications, lock screen), the
+# shell (wallpaper, dashboard, launcher, notifications, lock screen), the
 # hypr* helper daemons, and the cursor theme.
 {...}: {
   imports = [

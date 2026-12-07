@@ -6,7 +6,7 @@ import Quickshell.Io
 import Quickshell.Networking
 import Quickshell.Bluetooth
 
-// System state shared by every bar (one per screen) and the status panels:
+// System state shared by the dashboard's status panels and the lock screen:
 // one poll, one set of derived values.
 //   CPU / memory / CPU temperature / battery  read from procfs + sysfs every 3 s
 //   brightness                                 brightnessctl, on demand (refreshBrightness)

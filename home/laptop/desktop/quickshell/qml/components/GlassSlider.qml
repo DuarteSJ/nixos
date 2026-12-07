@@ -47,7 +47,7 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onPressed: m => s.setFromX(m.x - 4)
         onPositionChanged: m => { if (pressed) s.setFromX(m.x - 4); }
-        // Capped at 1 going up only, like the bar's wheel: a value already
+        // Capped at 1 going up only, like the volume keys: a value already
         // past 1 (pavucontrol) steps down 1% instead of snapping to 1.
         onWheel: w => {
             const v = s.value;

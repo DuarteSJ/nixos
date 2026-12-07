@@ -234,7 +234,7 @@ in {
       type = types.listOf types.int;
       default = [1 2 3 4];
       description = ''
-        The workspace set shown as persistent buttons in the bar.  Profiles
+        The workspace set always shown (workspace peek, dashboard).  Profiles
         normally pin exactly this set to whichever output is primary.
       '';
     };

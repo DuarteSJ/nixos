@@ -6,7 +6,7 @@ import qs.services
 import qs.components
 
 // Volume / brightness pop-up that slides up from the bottom edge.  Volume
-// reacts to PipeWire on its own (keys, bar scroll, pavucontrol alike);
+// reacts to PipeWire on its own (keys, panel slider, pavucontrol alike);
 // brightness is pinged over IPC by the brightness keys
 // (qs -c shell ipc call osd brightness).
 PanelWindow {

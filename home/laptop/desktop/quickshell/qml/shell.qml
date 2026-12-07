@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import qs.services
-import qs.bar
+import qs.dashboard
 import qs.overlays
 import qs.lock
 import qs.wallpaper
@@ -16,8 +16,9 @@ ShellRoot {
     }
     Variants {
         model: Quickshell.screens
-        delegate: Bar {}
+        delegate: WorkspacePeek {}
     }
+    Dashboard {}
 
     SessionMenu {}
     Launcher {}
@@ -26,14 +27,6 @@ ShellRoot {
     LockScreen {}
 
     // qs -c shell ipc call <target> <function>
-    IpcHandler {
-        target: "bar"
-        function toggle(): void { Shell.barVisible = !Shell.barVisible; }
-        function reveal(): void { Shell.barVisible = true; }
-        function hide(): void { Shell.barVisible = false; }
-        function focusOn(): void { Shell.focusMode = true; }
-        function focusOff(): void { Shell.focusMode = false; }
-    }
     IpcHandler {
         target: "session"
         function toggle(): void { Shell.sessionOpen = !Shell.sessionOpen; }
@@ -50,8 +43,7 @@ ShellRoot {
     IpcHandler {
         target: "dashboard"
         // Open on the focused monitor; again there closes it; from another
-        // monitor it moves there.  No focused monitor: the first screen, so
-        // it never turns on where no bar shows it.
+        // monitor it moves there.  No focused monitor: the first screen.
         function toggle(): void {
             const mon = Hyprland.focusedMonitor?.name ?? Quickshell.screens[0]?.name ?? "";
             if (Shell.dashboard && Shell.dashboardScreen === mon) {
