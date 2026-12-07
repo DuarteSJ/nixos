@@ -4,14 +4,12 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.services
 
-// The wallpaper: still water (shaders/water.frag) in the colours of the old
-// minimal-mountain image -- slate water, its blue sky reflected along the
-// top -- one per monitor, on Hyprland's background layer.  Clicking bare
-// desktop drops a ripple.
+// The wallpaper: the water (Water.qml), one per monitor, on Hyprland's
+// background layer.  Clicking bare desktop drops a ripple.
 //
 // It only animates when it can be seen: smoothly on an empty workspace or
 // while ripples spread, slowly (10 fps) behind windows, not at all under a
-// fullscreen window or the lock screen.
+// fullscreen window or the lock screen (which draws its own).
 PanelWindow {
     id: wall
 
@@ -27,53 +25,15 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Background
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-    // ── ripples: a ring of eight (x, y, start time, strength) ───────────
-    property int next: 0
-    property real lastRipple: -100
-    function ripple(x, y, strength) {
-        water["r" + next] = Qt.vector4d(x, y, water.time, strength);
-        next = (next + 1) % 8;
-        lastRipple = water.time;
-    }
-
-    // ── when to animate ─────────────────────────────────────────────────
-    readonly property bool paused: Shell.locked || (workspace?.hasFullscreen ?? false)
-    readonly property bool empty: (workspace?.toplevels?.values?.length ?? 0) === 0
-    readonly property bool rippling: water.time - lastRipple < 3.5
-    FrameAnimation {
-        running: !wall.paused && (wall.empty || wall.rippling)
-        onTriggered: water.time += Math.min(frameTime, 0.05)
-    }
-    Timer {
-        running: !wall.paused && !wall.empty && !wall.rippling
-        interval: 100
-        repeat: true
-        onTriggered: water.time += 0.1
-    }
-
-    ShaderEffect {
+    Water {
         id: water
         anchors.fill: parent
-
-        property vector2d res: Qt.vector2d(width, height)
-        property real time: 0
-        // After the old minimal-mountain wallpaper: slate water (base03)
-        // with base01 shadows, its blue sky reflected across the top.
-        property color deep: Theme.surface
-        property color shallow: Theme.subtle
-        property color sky: Theme.sky
-        property color light: Qt.lighter(Theme.sky, 1.35)
-        property color crest: Theme.fgBright
-        property vector4d r0; property vector4d r1; property vector4d r2; property vector4d r3
-        property vector4d r4; property vector4d r5; property vector4d r6; property vector4d r7
-
-        fragmentShader: Qt.resolvedUrl("shaders/water.frag.qsb")
-        onStatusChanged: if (status === ShaderEffect.Error) console.warn("Wallpaper: water shader failed:", log)
+        paused: Shell.locked || (wall.workspace?.hasFullscreen ?? false)
+        smooth: (wall.workspace?.toplevels?.values?.length ?? 0) === 0
     }
 
-    // A click on bare desktop drops a ripple.
     MouseArea {
         anchors.fill: parent
-        onPressed: m => wall.ripple(m.x, m.y, 1.0)
+        onPressed: m => water.ripple(m.x, m.y, 1.0)
     }
 }

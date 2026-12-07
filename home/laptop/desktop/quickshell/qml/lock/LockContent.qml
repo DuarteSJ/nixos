@@ -1,15 +1,16 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import qs.services
 import qs.components
+import qs.wallpaper
 
 // What the lock screen shows (LockScreen.qml puts one on every monitor),
-// in the session menu's style: the lock wallpaper blurred and dimmed, a
-// thin clock with the date in accent, a password pill, the battery in the
-// corner and, while Spotify has a track, a now-playing card with controls.
+// in the session menu's style: the wallpaper's water (../wallpaper/
+// Water.qml), dimmed, which a click ripples; a thin clock with the date in
+// accent, a password pill, the battery in the corner and, while Spotify
+// has a track, a now-playing card with controls.
 //
 // Type the password and Enter.  Each character pops in as a dot; while
 // it is checked the dots breathe and the rim turns orange; a wrong one
@@ -30,32 +31,22 @@ Item {
         function onFailed() { input.text = ""; shake.restart(); }
     }
 
-    // Clicking anywhere gives the keyboard back to the pill.
-    MouseArea { anchors.fill: parent; onClicked: input.forceActiveFocus() }
-
     // ── background ──────────────────────────────────────────────────────
-    Image {
-        id: wall
-        anchors.fill: parent
-        source: "file://" + Quickshell.env("HOME") + "/Pictures/lock-screen/minimal-mountain.png"
-        fillMode: Image.PreserveAspectCrop
-        asynchronous: true
-        visible: false
-    }
-    MultiEffect {
-        anchors.fill: parent
-        source: wall
-        blurEnabled: true
-        blur: 1.0
-        blurMax: 48
-        saturation: -0.15
-    }
+    Water { id: water; anchors.fill: parent }
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
             GradientStop { position: 0.0; color: Theme.alpha(Theme.bg, 0.25) }
             GradientStop { position: 1.0; color: Theme.alpha(Theme.bg, 0.65) }
         }
+    }
+
+    // Clicking anywhere ripples the water and gives the keyboard back to
+    // the pill.
+    MouseArea {
+        anchors.fill: parent
+        onPressed: m => water.ripple(m.x, m.y, 1.0)
+        onClicked: input.forceActiveFocus()
     }
 
     // Everything on top fades in when the screen appears.

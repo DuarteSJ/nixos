@@ -1,0 +1,57 @@
+import QtQuick
+import qs.services
+
+// Still water (shaders/water.frag) in the colours of the old minimal-mountain
+// image: slate water, its blue sky reflected along the top.  ripple(x, y,
+// strength) drops a ripple.  Used as the wallpaper (Wallpaper.qml) and as
+// the lock screen's background (LockContent.qml).
+//
+// Animates smoothly while `smooth` or while ripples spread, otherwise at
+// 10 fps; not at all while `paused`.
+Item {
+    id: root
+
+    property bool paused: false
+    property bool smooth: true
+
+    // ── ripples: a ring of eight (x, y, start time, strength) ───────────
+    property int next: 0
+    property real lastRipple: -100
+    function ripple(x, y, strength) {
+        water["r" + next] = Qt.vector4d(x, y, water.time, strength);
+        next = (next + 1) % 8;
+        lastRipple = water.time;
+    }
+
+    readonly property bool rippling: water.time - lastRipple < 3.5
+    FrameAnimation {
+        running: root.visible && !root.paused && (root.smooth || root.rippling)
+        onTriggered: water.time += Math.min(frameTime, 0.05)
+    }
+    Timer {
+        running: root.visible && !root.paused && !root.smooth && !root.rippling
+        interval: 100
+        repeat: true
+        onTriggered: water.time += 0.1
+    }
+
+    ShaderEffect {
+        id: water
+        anchors.fill: parent
+
+        property vector2d res: Qt.vector2d(width, height)
+        property real time: 0
+        // Slate water (base03) with base01 shadows, the sky (base0F)
+        // reflected across the top.
+        property color deep: Theme.surface
+        property color shallow: Theme.subtle
+        property color sky: Theme.sky
+        property color light: Qt.lighter(Theme.sky, 1.35)
+        property color crest: Theme.fgBright
+        property vector4d r0; property vector4d r1; property vector4d r2; property vector4d r3
+        property vector4d r4; property vector4d r5; property vector4d r6; property vector4d r7
+
+        fragmentShader: Qt.resolvedUrl("shaders/water.frag.qsb")
+        onStatusChanged: if (status === ShaderEffect.Error) console.warn("Water: shader failed:", log)
+    }
+}
