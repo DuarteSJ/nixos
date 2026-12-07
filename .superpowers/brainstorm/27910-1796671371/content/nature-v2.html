@@ -1,0 +1,288 @@
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<h2>Nature: water and animals</h2>
+<p class="subtitle">Four living scenes, each one a desktop background with the bar and a panel on top. Mouse over them: the animals react, and clicking the pond makes ripples. Click one, or several and tell me what to mix.</p>
+
+<style>
+  .card-image{display:block!important;aspect-ratio:auto!important}
+  .fx{position:relative;width:100%;height:320px;overflow:hidden}
+  .fx canvas{position:absolute;inset:0;width:100%;height:100%}
+  .ui{font-family:Outfit,sans-serif}
+  .bar{position:absolute;left:50%;transform:translateX(-50%);top:12px;height:34px;padding:0 18px;display:flex;align-items:center;gap:22px;border-radius:17px;font-size:13px;font-weight:300;white-space:nowrap}
+  .ws{display:flex;gap:7px;align-items:center}.ws i{width:7px;height:7px;border-radius:50%;display:block}
+  .pan{position:absolute;right:20px;top:60px;width:200px;padding:14px 16px;border-radius:20px;font-size:12px;font-weight:300}
+  .pan .r{display:flex;justify-content:space-between;margin:3px 0}
+  .pan .t{height:3px;border-radius:2px;margin:5px 0 10px;overflow:hidden}.pan .t i{display:block;height:100%;border-radius:2px}
+  .big{font-family:Fraunces,serif;font-weight:300}
+
+  /* koi */
+  .koi .bar,.koi .pan{background:rgba(10,30,28,.45);border:1px solid rgba(220,240,230,.18);backdrop-filter:blur(10px);color:#e9f3ee}
+  .koi .ws i{background:rgba(233,243,238,.3)}.koi .ws i.on{background:#f08a4b;box-shadow:0 0 8px #f08a4b}
+  .koi .t{background:rgba(233,243,238,.15)}.koi .t i{background:linear-gradient(90deg,#f08a4b,#f5d0a9)}
+  /* ocean */
+  .sea .bar,.sea .pan{background:rgba(255,248,240,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);color:#fff}
+  .sea .ws i{background:rgba(255,255,255,.4)}.sea .ws i.on{width:20px;border-radius:4px;background:#fff}
+  .sea .t{background:rgba(255,255,255,.2)}.sea .t i{background:#fff}
+  /* murmuration */
+  .mur .bar,.mur .pan{background:rgba(40,20,30,.32);border:1px solid rgba(255,220,200,.22);backdrop-filter:blur(12px);color:#fff4ea}
+  .mur .ws i{background:rgba(255,244,234,.35)}.mur .ws i.on{background:#ffd9b0;box-shadow:0 0 8px #ffb070}
+  .mur .t{background:rgba(255,244,234,.18)}.mur .t i{background:#ffd9b0}
+  /* jelly */
+  .jel .bar,.jel .pan{background:rgba(5,15,40,.4);border:1px solid rgba(150,200,255,.2);backdrop-filter:blur(12px);color:#dff0ff}
+  .jel .ws i{background:rgba(200,230,255,.3)}.jel .ws i.on{background:#c7a6ff;box-shadow:0 0 10px #c7a6ff}
+  .jel .t{background:rgba(200,230,255,.15)}.jel .t i{background:linear-gradient(90deg,#7fd0ff,#c7a6ff)}
+</style>
+
+<div class="cards" data-multiselect>
+
+  <div class="card" data-choice="koi-pond" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="fx koi"><canvas id="koi"></canvas>
+      <div class="ui"><div class="bar"><div class="ws"><i class="on"></i><i></i><i></i><i></i></div><span>Monday 18:42</span><span>81%</span></div>
+      <div class="pan"><div class="r"><span>sound</span><span>62</span></div><div class="t"><i style="width:62%"></i></div><div class="r"><span>light</span><span>45</span></div><div class="t"><i style="width:45%"></i></div><div class="r"><span>home</span><span>wi-fi</span></div></div></div>
+    </div></div>
+    <div class="card-body"><h3>A · Koi pond</h3><p>A dark pond seen from above: koi glide and turn, lily pads drift, light shimmers on the water. Clicks and notifications send ripples across it; the fish swim away from the cursor.</p></div>
+  </div>
+
+  <div class="card" data-choice="ocean" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="fx sea"><canvas id="sea"></canvas>
+      <div class="ui"><div class="bar"><div class="ws"><i class="on"></i><i></i><i></i><i></i></div><span>18:42</span><span>81%</span></div>
+      <div class="pan"><div class="big" style="font-size:30px">high tide</div>sunset 17:21<div class="t" style="margin-top:10px"><i style="width:81%"></i></div>battery like the tide</div></div>
+    </div></div>
+    <div class="card-body"><h3>B · Ocean at golden hour</h3><p>Layered rolling waves with foam, a low sun glittering on the water, gulls crossing. Sound volume can swell the waves; battery as the tide line.</p></div>
+  </div>
+
+  <div class="card" data-choice="murmuration" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="fx mur"><canvas id="mur"></canvas>
+      <div class="ui"><div class="bar"><div class="ws"><i class="on"></i><i></i><i></i><i></i></div><span>Monday 18:42</span><span>81%</span></div>
+      <div class="pan"><div class="r"><span>sound</span><span>62</span></div><div class="t"><i style="width:62%"></i></div><div class="r"><span>energy</span><span>81%</span></div><div class="t"><i style="width:81%"></i></div></div></div>
+    </div></div>
+    <div class="card-body"><h3>C · Starling murmuration</h3><p>Hundreds of starlings flocking over a dusk sky and a tree line, the cloud of birds folding and splitting. The cursor is a falcon: the flock bursts away from it.</p></div>
+  </div>
+
+  <div class="card" data-choice="jellyfish" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="fx jel"><canvas id="jel"></canvas>
+      <div class="ui"><div class="bar"><div class="ws"><i class="on"></i><i></i><i></i><i></i></div><span>18:42</span><span>81%</span></div>
+      <div class="pan"><div class="r"><span>sound</span><span>62</span></div><div class="t"><i style="width:62%"></i></div><div class="r"><span>light</span><span>45</span></div><div class="t"><i style="width:45%"></i></div></div></div>
+    </div></div>
+    <div class="card-body"><h3>D · Deep sea jellyfish</h3><p>Glowing jellyfish pulse upward through dark water, tentacles trailing; bubbles rise, light rays fall from far above. Soft violet and ice-blue glow.</p></div>
+  </div>
+
+</div>
+
+<script>
+(() => {
+  const DPR = 2;
+  const S = {};
+  function setup(id) {
+    const c = document.getElementById(id), x = c.getContext("2d");
+    const s = { c, x, W: c.offsetWidth * DPR, H: c.offsetHeight * DPR, m: { x: -1e4, y: -1e4 }, clicks: [] };
+    c.width = s.W; c.height = s.H;
+    const host = c.parentElement;
+    host.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(); s.m = { x: (e.clientX - r.left) * DPR, y: (e.clientY - r.top) * DPR }; });
+    host.addEventListener("mouseleave", () => s.m = { x: -1e4, y: -1e4 });
+    host.addEventListener("mousedown", e => { const r = c.getBoundingClientRect(); s.clicks.push({ x: (e.clientX - r.left) * DPR, y: (e.clientY - r.top) * DPR }); });
+    return s;
+  }
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let t = 0;
+
+  /* ── A: koi pond ── */
+  const K = setup("koi");
+  const fish = [], pads = [], rip = [];
+  const koiCols = [["#f08a4b", "#fff3e6"], ["#ffffff", "#e8553a"], ["#f2b33d", "#fff"], ["#e8553a", "#1d1d1d"], ["#fbe7d0", "#f08a4b"]];
+  for (let i = 0; i < 7; i++) {
+    const x = rnd(0, K.W), y = rnd(0, K.H), a = rnd(0, 6.28), sz = rnd(.8, 1.25);
+    fish.push({ a, sp: rnd(1.2, 2.2), sz, col: koiCols[i % koiCols.length], spine: Array.from({ length: 14 }, (_, k) => ({ x: x - Math.cos(a) * k * 9 * sz, y: y - Math.sin(a) * k * 9 * sz })), wob: rnd(0, 6) });
+  }
+  for (let i = 0; i < 6; i++) pads.push({ x: rnd(0, K.W), y: rnd(0, K.H), r: rnd(34, 70), a: rnd(0, 6.28), v: rnd(-.002, .002), dx: rnd(-.15, .15), dy: rnd(-.1, .1), flower: Math.random() < .35 });
+  function drawKoi() {
+    const { x, W, H, m } = K;
+    const bg = x.createRadialGradient(W * .5, H * .4, 50, W * .5, H * .5, W * .8);
+    bg.addColorStop(0, "#1e4a44"); bg.addColorStop(1, "#071a19");
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    // caustic shimmer
+    x.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 18; i++) {
+      const cx = (Math.sin(t * .13 + i * 1.7) * .5 + .5) * W, cy = (Math.cos(t * .11 + i * 2.3) * .5 + .5) * H;
+      const g = x.createRadialGradient(cx, cy, 0, cx, cy, 120);
+      g.addColorStop(0, "rgba(120,200,180,.05)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = g; x.fillRect(cx - 120, cy - 120, 240, 240);
+    }
+    x.globalCompositeOperation = "source-over";
+    // fish
+    for (const f of fish) {
+      const h = f.spine[0];
+      f.a += Math.sin(t * .7 + f.wob) * .02;
+      const dx = h.x - m.x, dy = h.y - m.y, d = Math.hypot(dx, dy);
+      let sp = f.sp;
+      if (d < 220) { const want = Math.atan2(dy, dx); let da = ((want - f.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI; f.a += da * .08; sp *= 2.4; }
+      // stay in bounds softly
+      const cx = W / 2 - h.x, cy = H / 2 - h.y;
+      if (h.x < 60 || h.x > W - 60 || h.y < 60 || h.y > H - 60) { const want = Math.atan2(cy, cx); let da = ((want - f.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI; f.a += da * .05; }
+      h.x += Math.cos(f.a) * sp; h.y += Math.sin(f.a) * sp;
+      const seg = 9 * f.sz;
+      for (let k = 1; k < f.spine.length; k++) {
+        const p = f.spine[k], q = f.spine[k - 1], ang = Math.atan2(p.y - q.y, p.x - q.x);
+        p.x = q.x + Math.cos(ang) * seg; p.y = q.y + Math.sin(ang) * seg;
+      }
+      // shadow
+      x.fillStyle = "rgba(0,0,0,.22)";
+      for (let k = 0; k < f.spine.length; k++) { const p = f.spine[k], w = bodyW(k, f) ; x.beginPath(); x.arc(p.x + 10, p.y + 14, w, 0, 7); x.fill(); }
+      // fins
+      const p3 = f.spine[3], p2 = f.spine[2], fa = Math.atan2(p2.y - p3.y, p2.x - p3.x);
+      x.fillStyle = "rgba(255,240,225,.55)";
+      for (const side of [-1, 1]) { x.beginPath(); x.ellipse(p3.x + Math.cos(fa + side * 1.6) * 12 * f.sz, p3.y + Math.sin(fa + side * 1.6) * 12 * f.sz, 11 * f.sz, 5 * f.sz, fa + side * (0.9 + Math.sin(t * 6 + f.wob) * .3), 0, 7); x.fill(); }
+      // tail
+      const tl = f.spine[f.spine.length - 1], tb = f.spine[f.spine.length - 3], ta = Math.atan2(tl.y - tb.y, tl.x - tb.x);
+      x.beginPath(); x.moveTo(tl.x, tl.y);
+      x.quadraticCurveTo(tl.x + Math.cos(ta + .6) * 26 * f.sz, tl.y + Math.sin(ta + .6) * 26 * f.sz, tl.x + Math.cos(ta + .25) * 30 * f.sz, tl.y + Math.sin(ta + .25) * 30 * f.sz);
+      x.lineTo(tl.x + Math.cos(ta - .25) * 30 * f.sz, tl.y + Math.sin(ta - .25) * 30 * f.sz);
+      x.quadraticCurveTo(tl.x + Math.cos(ta - .6) * 26 * f.sz, tl.y + Math.sin(ta - .6) * 26 * f.sz, tl.x, tl.y);
+      x.fill();
+      // body
+      for (let k = f.spine.length - 1; k >= 0; k--) { const p = f.spine[k]; x.fillStyle = (k % 4 === 1 || k === 6) ? f.col[1] : f.col[0]; x.beginPath(); x.arc(p.x, p.y, bodyW(k, f), 0, 7); x.fill(); }
+      // eyes
+      const e0 = f.spine[0], e1 = f.spine[1], ea = Math.atan2(e0.y - e1.y, e0.x - e1.x);
+      x.fillStyle = "#111"; for (const s of [-1, 1]) { x.beginPath(); x.arc(e0.x + Math.cos(ea + s * 1.2) * 6 * f.sz, e0.y + Math.sin(ea + s * 1.2) * 6 * f.sz, 1.8 * f.sz, 0, 7); x.fill(); }
+    }
+    // lily pads
+    for (const p of pads) {
+      p.a += p.v; p.x += p.dx; p.y += p.dy;
+      if (p.x < -80) p.x = W + 80; if (p.x > W + 80) p.x = -80; if (p.y < -80) p.y = H + 80; if (p.y > H + 80) p.y = -80;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a);
+      x.fillStyle = "rgba(0,0,0,.25)"; x.beginPath(); x.moveTo(6, 8); x.arc(6, 8, p.r, .25, 6.03); x.closePath(); x.fill();
+      const g = x.createRadialGradient(0, 0, 0, 0, 0, p.r); g.addColorStop(0, "#5f9b4a"); g.addColorStop(1, "#2f6a35");
+      x.fillStyle = g; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, p.r, .25, 6.03); x.closePath(); x.fill();
+      x.strokeStyle = "rgba(200,240,180,.18)"; x.lineWidth = 1.5; for (let k = 0; k < 7; k++) { x.beginPath(); x.moveTo(0, 0); const aa = .5 + k * .8; x.lineTo(Math.cos(aa) * p.r * .9, Math.sin(aa) * p.r * .9); x.stroke(); }
+      if (p.flower) { for (let k = 0; k < 8; k++) { x.fillStyle = k % 2 ? "#ffd6e4" : "#fff0f5"; x.beginPath(); x.ellipse(Math.cos(k * .785) * 9, Math.sin(k * .785) * 9, 11, 5, k * .785, 0, 7); x.fill(); } x.fillStyle = "#ffd55a"; x.beginPath(); x.arc(0, 0, 5, 0, 7); x.fill(); }
+      x.restore();
+    }
+    // ripples
+    if (Math.random() < .012) rip.push({ x: rnd(0, W), y: rnd(0, H), r: 0 });
+    while (K.clicks.length) { const c = K.clicks.shift(); rip.push({ ...c, r: 0 }, { ...c, r: -30 }, { ...c, r: -60 }); }
+    for (let i = rip.length - 1; i >= 0; i--) {
+      const r = rip[i]; r.r += 2.2; if (r.r < 0) continue;
+      const a = Math.max(0, 1 - r.r / 260);
+      x.strokeStyle = `rgba(220,245,235,${a * .45})`; x.lineWidth = 2; x.beginPath(); x.arc(r.x, r.y, r.r, 0, 7); x.stroke();
+      if (a <= 0) rip.splice(i, 1);
+    }
+  }
+  function bodyW(k, f) { const n = f.spine.length; const u = k / (n - 1); return (u < .25 ? 9 + u * 16 : 13 * (1 - (u - .25) / .75) + 2) * f.sz; }
+
+  /* ── B: ocean ── */
+  const O = setup("sea");
+  const gulls = Array.from({ length: 4 }, () => ({ x: rnd(0, O.W), y: rnd(40, O.H * .35), s: rnd(.6, 1.1), v: rnd(.6, 1.3), p: rnd(0, 6) }));
+  function drawSea() {
+    const { x, W, H, m } = O;
+    const sky = x.createLinearGradient(0, 0, 0, H * .55);
+    sky.addColorStop(0, "#3a4a7a"); sky.addColorStop(.5, "#e08a6e"); sky.addColorStop(1, "#ffcf8a");
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+    const sx = W * .3, sy = H * .5;
+    const sun = x.createRadialGradient(sx, sy, 0, sx, sy, 160); sun.addColorStop(0, "rgba(255,245,210,1)"); sun.addColorStop(.25, "rgba(255,210,140,.9)"); sun.addColorStop(1, "rgba(255,180,120,0)");
+    x.fillStyle = sun; x.fillRect(0, 0, W, H);
+    // gulls
+    x.strokeStyle = "rgba(40,30,50,.75)"; x.lineWidth = 2.4; x.lineCap = "round";
+    for (const g of gulls) { g.x += g.v; if (g.x > W + 40) { g.x = -40; g.y = rnd(40, H * .35); } const f = Math.sin(t * 6 + g.p) * 8 * g.s;
+      x.beginPath(); x.moveTo(g.x - 18 * g.s, g.y + f); x.quadraticCurveTo(g.x - 8 * g.s, g.y - 6 * g.s, g.x, g.y); x.quadraticCurveTo(g.x + 8 * g.s, g.y - 6 * g.s, g.x + 18 * g.s, g.y + f); x.stroke(); }
+    // waves
+    const layers = [["#5b6fa0", .52, 6, .6, .9], ["#45588a", .6, 9, .8, 1.1], ["#33457a", .69, 12, 1.0, 1.3], ["#24355f", .79, 16, 1.25, 1.6], ["#172447", .9, 20, 1.5, 2]];
+    const swell = 1 + Math.max(0, 1 - Math.abs(m.y - H * .8) / 300) * .6;
+    for (const [col, base, amp, k, sp] of layers) {
+      const yb = H * base;
+      x.fillStyle = col; x.beginPath(); x.moveTo(0, H);
+      const pts = [];
+      for (let px = 0; px <= W; px += 8) {
+        const y = yb + Math.sin(px * .006 * k + t * sp) * amp * swell + Math.sin(px * .017 * k - t * sp * 1.3) * amp * .4 * swell;
+        pts.push([px, y]); x.lineTo(px, y);
+      }
+      x.lineTo(W, H); x.fill();
+      // foam crest
+      x.strokeStyle = "rgba(255,240,225,.35)"; x.lineWidth = 2; x.beginPath(); pts.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.stroke();
+      // glitter near sun column
+      x.fillStyle = "rgba(255,230,180,.8)";
+      for (let i = 0; i < 6; i++) { const gx = sx + rnd(-60, 60) * (base * 2), gy = yb + rnd(0, 30); if (Math.random() < .5) x.fillRect(gx, gy, rnd(4, 14), 1.6); }
+    }
+  }
+
+  /* ── C: murmuration ── */
+  const M = setup("mur");
+  const birds = Array.from({ length: 320 }, () => ({ x: rnd(M.W * .3, M.W * .7), y: rnd(M.H * .2, M.H * .5), vx: rnd(-1, 1), vy: rnd(-1, 1) }));
+  function drawMur() {
+    const { x, W, H, m } = M;
+    const sky = x.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#2c2f5e"); sky.addColorStop(.45, "#b46a7a"); sky.addColorStop(.8, "#f2a86f"); sky.addColorStop(1, "#ffd59a");
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+    // flock
+    const cell = 60, grid = new Map();
+    for (const b of birds) { const k = ((b.x / cell) | 0) + "," + ((b.y / cell) | 0); (grid.get(k) || grid.set(k, []).get(k)).push(b); }
+    for (const b of birds) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      const gx = (b.x / cell) | 0, gy = (b.y / cell) | 0;
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const o of grid.get((gx + i) + "," + (gy + j)) || []) {
+        if (o === b) continue; const dx = o.x - b.x, dy = o.y - b.y, d = dx * dx + dy * dy;
+        if (d < 3600) { ax += o.vx; ay += o.vy; cx += o.x; cy += o.y; n++; if (d < 160) { sx -= dx; sy -= dy; } }
+      }
+      if (n) { b.vx += (ax / n - b.vx) * .05 + (cx / n - b.x) * .0008; b.vy += (ay / n - b.vy) * .05 + (cy / n - b.y) * .0008; }
+      b.vx += sx * .01; b.vy += sy * .01;
+      // home toward a wandering centre
+      const hx = W * (.5 + .25 * Math.sin(t * .23)), hy = H * (.38 + .12 * Math.sin(t * .31));
+      b.vx += (hx - b.x) * .00012; b.vy += (hy - b.y) * .00012;
+      const dx = b.x - m.x, dy = b.y - m.y, d = Math.hypot(dx, dy);
+      if (d < 180) { b.vx += dx / d * .9; b.vy += dy / d * .9; }
+      const v = Math.hypot(b.vx, b.vy), mx = 4.2, mn = 2.2;
+      if (v > mx) { b.vx *= mx / v; b.vy *= mx / v; } else if (v < mn) { b.vx *= mn / v; b.vy *= mn / v; }
+      b.x += b.vx; b.y += b.vy;
+    }
+    x.fillStyle = "rgba(25,15,30,.85)";
+    for (const b of birds) { const a = Math.atan2(b.vy, b.vx), fl = Math.sin(t * 20 + b.x) * 1.5; x.save(); x.translate(b.x, b.y); x.rotate(a); x.beginPath(); x.moveTo(3, 0); x.lineTo(-3, -3 - fl); x.lineTo(-1.5, 0); x.lineTo(-3, 3 + fl); x.fill(); x.restore(); }
+    // tree line
+    x.fillStyle = "#1a1220"; x.beginPath(); x.moveTo(0, H);
+    for (let px = 0; px <= W; px += 6) { const y = H - 40 - Math.abs(Math.sin(px * .021)) * 30 - Math.abs(Math.sin(px * .057)) * 22 - (Math.sin(px * .011) > .7 ? 30 : 0); x.lineTo(px, y); }
+    x.lineTo(W, H); x.fill();
+  }
+
+  /* ── D: jellyfish ── */
+  const J = setup("jel");
+  const jellies = Array.from({ length: 5 }, (_, i) => ({ x: rnd(80, J.W - 80), y: rnd(J.H * .3, J.H), s: rnd(.6, 1.2), p: rnd(0, 6), hue: [265, 200, 290, 190, 240][i], tent: Array.from({ length: 6 }, () => Array.from({ length: 12 }, () => ({ x: 0, y: 0 }))) }));
+  for (const j of jellies) for (const tt of j.tent) for (const n of tt) { n.x = j.x; n.y = j.y; }
+  const bubbles = Array.from({ length: 40 }, () => ({ x: rnd(0, J.W), y: rnd(0, J.H), r: rnd(1, 4), v: rnd(.5, 1.6) }));
+  function drawJel() {
+    const { x, W, H, m } = J;
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0b2a55"); bg.addColorStop(.6, "#05122e"); bg.addColorStop(1, "#020714");
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    // light rays
+    x.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 6; i++) { const rx = W * (.15 + i * .15) + Math.sin(t * .2 + i) * 40; const g = x.createLinearGradient(0, 0, 0, H * .9); g.addColorStop(0, "rgba(120,180,255,.10)"); g.addColorStop(1, "rgba(120,180,255,0)");
+      x.fillStyle = g; x.beginPath(); x.moveTo(rx - 20, 0); x.lineTo(rx + 20, 0); x.lineTo(rx + 120, H); x.lineTo(rx + 40, H); x.fill(); }
+    // bubbles
+    for (const b of bubbles) { b.y -= b.v; b.x += Math.sin(t * 2 + b.r * 9) * .4; if (b.y < -10) { b.y = H + 10; b.x = rnd(0, W); }
+      x.strokeStyle = "rgba(190,230,255,.45)"; x.lineWidth = 1; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.stroke(); }
+    // jellies
+    for (const j of jellies) {
+      const pulse = Math.sin(t * 1.6 + j.p), push = Math.max(0, pulse);
+      j.y -= (0.35 + push * 1.4) * j.s; j.x += Math.sin(t * .4 + j.p) * .4;
+      const dx = j.x - m.x, dy = j.y - m.y, d = Math.hypot(dx, dy); if (d < 160) { j.x += dx / d * 2; j.y += dy / d * 1.5; }
+      if (j.y < -120) { j.y = H + 140; j.x = rnd(80, W - 80); for (const tt of j.tent) for (const n of tt) { n.x = j.x; n.y = j.y; } }
+      const bw = (46 + pulse * 6) * j.s, bh = (34 - pulse * 5) * j.s;
+      // tentacles
+      j.tent.forEach((tt, ti) => {
+        const ox = j.x + (ti - 2.5) * bw * .3;
+        tt[0].x = ox; tt[0].y = j.y + 2;
+        for (let k = 1; k < tt.length; k++) { const a = tt[k], b = tt[k - 1]; a.x += (b.x - a.x) * .25 + Math.sin(t * 2 + k * .6 + ti) * .6; a.y += (b.y + 9 * j.s - a.y) * .25; }
+        x.strokeStyle = `hsla(${j.hue},90%,80%,.35)`; x.lineWidth = 1.6; x.beginPath(); tt.forEach((n, k) => k ? x.lineTo(n.x, n.y) : x.moveTo(n.x, n.y)); x.stroke();
+      });
+      // glow
+      const g = x.createRadialGradient(j.x, j.y - bh * .3, 0, j.x, j.y - bh * .3, bw * 2.2); g.addColorStop(0, `hsla(${j.hue},100%,75%,.35)`); g.addColorStop(1, `hsla(${j.hue},100%,60%,0)`);
+      x.fillStyle = g; x.fillRect(j.x - bw * 2.5, j.y - bw * 2.5, bw * 5, bw * 5);
+      // bell
+      const bell = x.createRadialGradient(j.x, j.y - bh * .6, 2, j.x, j.y - bh * .2, bw);
+      bell.addColorStop(0, `hsla(${j.hue},100%,92%,.85)`); bell.addColorStop(1, `hsla(${j.hue},90%,65%,.25)`);
+      x.fillStyle = bell; x.beginPath(); x.ellipse(j.x, j.y, bw, bh, 0, Math.PI, 0);
+      for (let k = 0; k <= 8; k++) { const px = j.x + bw - (k / 8) * bw * 2; x.lineTo(px, j.y + (k % 2 ? 6 : 0) * j.s); }
+      x.fill();
+    }
+    x.globalCompositeOperation = "source-over";
+  }
+
+  (function loop() { t += 1 / 60; drawKoi(); drawSea(); drawMur(); drawJel(); requestAnimationFrame(loop); })();
+})();
+</script>

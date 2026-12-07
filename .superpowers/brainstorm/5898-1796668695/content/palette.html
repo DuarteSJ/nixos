@@ -1,0 +1,54 @@
+<h2>Palette for the quiet shell</h2>
+<p class="subtitle">Same layout (D) three ways. The window behind is your terminal as it is today (Nord), so you can see how the shell sits next to your apps. The palette lives in <code>theme.nix</code> and nvim/alacritty/btop read it too: options 1–2 change only the shell, option 3 would retheme everything.</p>
+
+<style>
+  .pd{position:relative;height:270px;overflow:hidden;border-radius:4px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:12px}
+  .pd .bar{position:absolute;left:8px;right:8px;top:6px;height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-radius:5px;border:1px solid}
+  .pd .ws{display:flex;gap:6px;align-items:center}.pd .ws i{width:6px;height:6px;border-radius:50%;display:inline-block}.pd .ws i.on{width:18px;border-radius:3px}
+  .pd .ic{display:flex;gap:12px;align-items:center}
+  .pd svg{width:13px;height:13px;fill:none;stroke-width:1.8}
+  .pd .win{position:absolute;left:8px;width:300px;top:44px;bottom:8px;border-radius:2px;padding:10px;font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.6;background:#2E3440;color:#D8DEE9;border:1px solid #434C5E}
+  .pd .win .p{color:#A3BE8C}.pd .win .d{color:#81A1C1}.pd .win .m{color:#4C566A}
+  .pd .pan{position:absolute;right:8px;top:44px;width:230px;border-radius:5px;padding:12px;border:1px solid}
+  .pd .sl{height:4px;border-radius:2px;margin:6px 0 12px}.pd .sl i{display:block;height:100%;border-radius:2px}
+  .pd .sub{display:flex;justify-content:space-between;font-size:11px}
+  .pd .chip{display:inline-block;padding:3px 8px;border-radius:4px;margin:8px 4px 0 0;font-size:11px}
+  .sw{display:flex;gap:4px;margin-top:8px}.sw span{width:22px;height:14px;border-radius:2px;border:1px solid #0003}
+</style>
+
+<div class="cards">
+
+  <!-- 1 Nord as is -->
+  <div class="card" data-choice="nord" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="pd" style="background:#4C566A">
+      <div class="win"><span class="p">~/nixos</span> <span class="d">rice/serious</span><br>❯ git status<br><span class="m">nothing to commit</span></div>
+      <div class="bar" style="background:#3B4252;border-color:#434C5E;color:#D8DEE9"><div class="ws"><i class="on" style="background:#88C0D0"></i><i style="background:#4C566A"></i><i style="background:#4C566A"></i></div><div>Mon 7 Dec 18:42</div><div class="ic" style="stroke:#D8DEE9"><svg viewBox="0 0 24 24" stroke="#D8DEE9"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><svg viewBox="0 0 24 24" stroke="#D8DEE9"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg><span>81%</span></div></div>
+      <div class="pan" style="background:#3B4252;border-color:#434C5E;color:#D8DEE9">Output<div class="sl" style="background:#434C5E"><i style="width:62%;background:#88C0D0"></i></div>Brightness<div class="sl" style="background:#434C5E"><i style="width:45%;background:#88C0D0"></i></div><div class="sub" style="color:#8a93a5"><span>Wi-Fi · home</span><span>81% · 3h 20m</span></div><span class="chip" style="background:#88C0D0;color:#2E3440">Wi-Fi</span><span class="chip" style="background:#434C5E">Bluetooth</span></div>
+    </div></div>
+    <div class="card-body"><h3>1 · Nord, as today</h3><p>Shell uses the current Nord palette with frost-blue accent. Matches every app with no changes. Bluish, a bit soft.</p>
+      <div class="sw"><span style="background:#2E3440"></span><span style="background:#3B4252"></span><span style="background:#434C5E"></span><span style="background:#D8DEE9"></span><span style="background:#88C0D0"></span></div></div>
+  </div>
+
+  <!-- 2 graphite, shell only -->
+  <div class="card" data-choice="graphite-shell" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="pd" style="background:#3a3d42">
+      <div class="win"><span class="p">~/nixos</span> <span class="d">rice/serious</span><br>❯ git status<br><span class="m">nothing to commit</span></div>
+      <div class="bar" style="background:#1f2124;border-color:#2e3135;color:#d2d4d8"><div class="ws"><i class="on" style="background:#d2d4d8"></i><i style="background:#45494f"></i><i style="background:#45494f"></i></div><div>Mon 7 Dec 18:42</div><div class="ic"><svg viewBox="0 0 24 24" stroke="#d2d4d8"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><svg viewBox="0 0 24 24" stroke="#d2d4d8"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg><span>81%</span></div></div>
+      <div class="pan" style="background:#1f2124;border-color:#2e3135;color:#d2d4d8">Output<div class="sl" style="background:#2e3135"><i style="width:62%;background:#d2d4d8"></i></div>Brightness<div class="sl" style="background:#2e3135"><i style="width:45%;background:#d2d4d8"></i></div><div class="sub" style="color:#80858c"><span>Wi-Fi · home</span><span>81% · 3h 20m</span></div><span class="chip" style="background:#81A1C1;color:#1f2124">Wi-Fi</span><span class="chip" style="background:#2e3135">Bluetooth</span></div>
+    </div></div>
+    <div class="card-body"><h3>2 · Graphite shell, Nord apps</h3><p>Shell in neutral near-black greys, white for "on" state, Nord blue only where something is active. Apps stay Nord. Most "serious"; slight temperature mismatch with the terminal.</p>
+      <div class="sw"><span style="background:#1f2124"></span><span style="background:#2e3135"></span><span style="background:#45494f"></span><span style="background:#d2d4d8"></span><span style="background:#81A1C1"></span></div></div>
+  </div>
+
+  <!-- 3 new system scheme -->
+  <div class="card" data-choice="new-scheme" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="pd" style="background:#2a2a2a">
+      <div class="win" style="background:#1c1c1c;color:#d4d4d4;border-color:#333"><span style="color:#a7c080">~/nixos</span> <span style="color:#8fa8c0">rice/serious</span><br>❯ git status<br><span style="color:#5c5c5c">nothing to commit</span></div>
+      <div class="bar" style="background:#1c1c1c;border-color:#333;color:#d4d4d4"><div class="ws"><i class="on" style="background:#d4d4d4"></i><i style="background:#444"></i><i style="background:#444"></i></div><div>Mon 7 Dec 18:42</div><div class="ic"><svg viewBox="0 0 24 24" stroke="#d4d4d4"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><svg viewBox="0 0 24 24" stroke="#d4d4d4"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg><span>81%</span></div></div>
+      <div class="pan" style="background:#1c1c1c;border-color:#333;color:#d4d4d4">Output<div class="sl" style="background:#333"><i style="width:62%;background:#d4d4d4"></i></div>Brightness<div class="sl" style="background:#333"><i style="width:45%;background:#d4d4d4"></i></div><div class="sub" style="color:#7c7c7c"><span>Wi-Fi · home</span><span>81% · 3h 20m</span></div><span class="chip" style="background:#8fa8c0;color:#1c1c1c">Wi-Fi</span><span class="chip" style="background:#333">Bluetooth</span></div>
+    </div></div>
+    <div class="card-body"><h3>3 · New neutral scheme, everywhere</h3><p>A new grey-on-black scheme in theme.nix (muted accents), so shell, terminal, nvim and btop all match. Most coherent; bigger change, and needs an nvim theme that fits.</p>
+      <div class="sw"><span style="background:#1c1c1c"></span><span style="background:#333"></span><span style="background:#444"></span><span style="background:#d4d4d4"></span><span style="background:#8fa8c0"></span></div></div>
+  </div>
+
+</div>

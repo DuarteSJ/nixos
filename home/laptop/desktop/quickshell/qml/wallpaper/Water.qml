@@ -5,26 +5,23 @@ import qs.services
 // image: slate water, its blue sky reflected along the top.  ripple(x, y,
 // strength) drops a ripple.  Used as the wallpaper (Wallpaper.qml) and as
 // the lock screen's background (LockContent.qml).
-// The water is one endless plane; `pan` (px) is where along it the view
-// sits (Wallpaper.qml moves it a screen width per workspace).
 //
-// Animates at 30 fps while `smooth` or while ripples spread (slow water
-// needs no more), otherwise at 10 fps; not at all while `paused`.  `still`
-// is the static version: frozen, and clicks don't ripple it.
+// Animates at 60 fps while `smooth` or while ripples spread, otherwise at
+// 10 fps; not at all while `paused`.  `still` is the static version:
+// frozen, and clicks don't ripple it.
 Item {
     id: root
 
     property bool paused: false
     property bool smooth: true
     property bool still: false
-    property real pan: 0
 
     // ── ripples: a ring of eight (x, y, start time, strength) ───────────
     property int next: 0
     property real lastRipple: -100
     function ripple(x, y, strength) {
         if (still) return;
-        water["r" + next] = Qt.vector4d(x + pan, y, water.time, strength);   // on the plane
+        water["r" + next] = Qt.vector4d(x, y, water.time, strength);
         next = (next + 1) % 8;
         lastRipple = water.time;
     }
@@ -37,7 +34,7 @@ Item {
     property real lastTick: 0
     Timer {
         running: root.visible && !root.paused && !root.still
-        interval: root.smooth || root.rippling ? 33 : 100
+        interval: root.smooth || root.rippling ? 16 : 100
         repeat: true
         onRunningChanged: root.lastTick = Date.now()
         onTriggered: {
@@ -53,7 +50,6 @@ Item {
 
         property vector2d res: Qt.vector2d(width, height)
         property real time: 0
-        property real pan: root.pan
         // Slate water (base03) with base01 shadows, the sky (base0F)
         // reflected across the top.
         property color deep: Theme.surface

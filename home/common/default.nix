@@ -3,7 +3,7 @@
 # import this one themselves.
 {inputs, ...}: {
   imports = [
-    inputs.nvf.homeManagerModules.default
+    inputs.nvf.homeModules.default
 
     ./vars.nix
     ./theme.nix

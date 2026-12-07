@@ -8,36 +8,31 @@
   inherit (config) monitors;
   inherit (monitors) outputs profiles announceUnknown;
   inherit (config) vars;
-  inherit (config.colorScheme.palette) base00 base0D base0C base02;
-
-  # Outer gap: windows to screen edge.  Inner gap: between tiled windows;
-  # any value works, the gap +/- keys keep the inner:outer ratio as they
-  # step the outer gap (lua-actions.nix).  The bar reads neither.
-  gapsOuter = 8;
-  gapsInner = gapsOuter / 2;
+  inherit (config.colorScheme.palette) base00 base02;
 
   toLua = lib.generators.toLua {multiline = false;};
 
   # The look a config load starts from, and what focus mode (prodToggle in
-  # lua-actions.nix) restores when switched off.  Rendered into the static
-  # `config` block below AND handed to lua-actions as a Lua table, so the two
-  # can't drift.  Everything focus mode or the gap keys touch must be here.
+  # lua-actions.nix) restores when switched off: flush windows (no gaps,
+  # square corners, a quiet border), inactive windows dimmed.  Focus mode
+  # keeps all of that and only drops the animations (and hides the bar).
+  # Rendered into the static `config` block below AND handed to lua-actions
+  # as a Lua table, so the two can't drift.  Everything focus mode or the
+  # gap keys touch must be here.
   baseline = {
     animations.enabled = true;
     general = {
-      gaps_in = gapsInner;
-      gaps_out = gapsOuter;
+      gaps_in = 0;
+      gaps_out = 0;
       col = {
-        active_border = {
-          colors = ["rgba(${base0D}cc)" "rgba(${base0C}77)"];
-          angle = 45;
-        };
+        active_border = "rgba(${base02}aa)";
         inactive_border = "rgba(${base02}aa)";
       };
     };
     decoration = {
-      inherit (vars) rounding;
-      dim_inactive = false;
+      rounding = 0;
+      dim_inactive = true;
+      dim_strength = 0.15;
     };
   };
 
@@ -69,7 +64,7 @@
   qsIpc = "${lib.getExe' pkgs.quickshell "qs"} -c shell ipc call";
 
   luaActions = import ./lua-actions.nix {
-    inherit lib inline baseline base02 monitorManager qsIpc;
+    inherit lib inline baseline monitorManager qsIpc;
   };
 
   bind = import ./keybinds.nix {

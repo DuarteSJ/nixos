@@ -6,7 +6,7 @@
     settings = with config.colorScheme.palette; {
       # Format
       format = ''
-        $username$hostname$directory$git_branch$git_status$fill$cmd_duration$nix_shell$shell
+        $username$hostname$directory$git_branch$git_status$fill$cmd_duration$nix_shell$shell$time
         $character
       '';
 
@@ -79,6 +79,14 @@
       hostname = {
         format = "[@$hostname]($style) ";
         style = "bold #${base0C}";
+      };
+
+      # Clock at the end of the top line (no bar any more to show it).
+      time = {
+        disabled = false;
+        time_format = "%H:%M";
+        format = "[$time]($style)";
+        style = "bold #${base04}";
       };
 
       # Others

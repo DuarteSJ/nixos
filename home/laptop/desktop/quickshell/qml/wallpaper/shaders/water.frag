@@ -2,9 +2,7 @@
 // Still water seen from above, in the theme's colours: a dark gradient
 // with slow drifting depth, faint caustic light, and up to eight ripples
 // (from clicks) that bend the light and catch a highlight on their crest.
-// The water is one endless plane: `pan` slides the view along it (one
-// screen width per workspace), and ripples live on the plane, not the
-// screen.  See ../Water.qml.
+// See ../Wallpaper.qml.
 
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
@@ -14,13 +12,12 @@ layout(std140, binding = 0) uniform buf {
     float qt_Opacity;
     vec2 res;          // px
     float time;        // s
-    float pan;         // px: where along the plane the screen looks
     vec4 deep;         // shadowed water
     vec4 shallow;      // open water
     vec4 sky;          // sky reflected near the top
     vec4 light;        // caustics
     vec4 crest;        // ripple highlights
-    // Ripples: x, y (px, on the plane), start time (s), strength (0 = unused).
+    // Ripples: x, y (px), start time (s), strength (0 = unused).
     vec4 r0; vec4 r1; vec4 r2; vec4 r3;
     vec4 r4; vec4 r5; vec4 r6; vec4 r7;
 };
@@ -80,7 +77,7 @@ vec3 ripple(vec2 p, vec4 r) {
 }
 
 void main() {
-    vec2 p = qt_TexCoord0 * res + vec2(pan, 0.0);     // on the plane
+    vec2 p = qt_TexCoord0 * res;
     float t = time;
 
     vec3 rp = ripple(p, r0) + ripple(p, r1) + ripple(p, r2) + ripple(p, r3)

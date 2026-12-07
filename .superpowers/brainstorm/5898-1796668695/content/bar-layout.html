@@ -1,0 +1,63 @@
+<h2>Bar geometry</h2>
+<p class="subtitle">Graphite palette. Full-width desktop strip, two tiled windows under the bar. Pick the shape; content placement is shown but easy to change later.</p>
+
+<style>
+  .dk{position:relative;height:150px;background:#333333;overflow:hidden;border-radius:4px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#d4d4d4}
+  .dk .w{position:absolute;bottom:8px;background:#1c1c1c;border:1px solid #333;border-radius:4px}
+  .dk .ws{display:flex;gap:5px;align-items:center}.dk .ws i{width:6px;height:6px;border-radius:50%;background:#5c5c5c;display:inline-block}.dk .ws i.on{width:16px;border-radius:3px;background:#d4d4d4}
+  .dk .r{display:flex;gap:12px;align-items:center}
+  .dk svg{width:13px;height:13px;fill:none;stroke:#d4d4d4;stroke-width:1.8}
+  .dk .t{color:#9a9a9a}
+</style>
+
+<div class="options">
+
+  <div class="option" data-choice="floating" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content" style="width:100%">
+      <h3>Floating bar</h3>
+      <p>Detached from the edges by the window gap, rounded like the windows, one continuous strip. What you picked in D.</p>
+      <div class="dk">
+        <div style="position:absolute;left:8px;right:8px;top:8px;height:30px;background:#252525;border:1px solid #333;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+          <div class="ws"><i class="on"></i><i></i><i></i><i></i></div>
+          <div>Mon 7 Dec&nbsp;&nbsp;18:42</div>
+          <div class="r"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg><svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg><span>81%</span></div>
+        </div>
+        <div class="w" style="left:8px;width:48.5%;top:46px"></div><div class="w" style="right:8px;width:48.5%;top:46px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="attached" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content" style="width:100%">
+      <h3>Edge-attached bar</h3>
+      <p>Full width, flush to the top, square, a hairline underneath. Takes the least attention; the bar reads as part of the screen, not an object on it.</p>
+      <div class="dk">
+        <div style="position:absolute;left:0;right:0;top:0;height:28px;background:#1c1c1c;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:space-between;padding:0 14px">
+          <div style="display:flex;gap:16px;align-items:center"><div class="ws"><i class="on"></i><i></i><i></i><i></i></div><span class="t">Alacritty</span></div>
+          <div>Mon 7 Dec&nbsp;&nbsp;18:42</div>
+          <div class="r"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg><svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg><span>81%</span></div>
+        </div>
+        <div class="w" style="left:8px;width:48.5%;top:36px"></div><div class="w" style="right:8px;width:48.5%;top:36px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="side" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content" style="width:100%">
+      <h3>Vertical side rail</h3>
+      <p>Narrow rail on the left edge: workspaces top, clock stacked middle, status icons bottom. Gives back vertical space on a laptop panel; more unusual.</p>
+      <div class="dk">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:36px;background:#1c1c1c;border-right:1px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0">
+          <div class="ws" style="flex-direction:column"><i class="on" style="width:6px;height:16px"></i><i></i><i></i><i></i></div>
+          <div style="text-align:center;line-height:1.15;font-weight:600">18<br>42</div>
+          <div class="r" style="flex-direction:column;gap:9px"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg><svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg></div>
+        </div>
+        <div class="w" style="left:44px;width:45%;top:8px"></div><div class="w" style="right:8px;width:45%;top:8px"></div>
+      </div>
+    </div>
+  </div>
+
+</div>

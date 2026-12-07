@@ -1,0 +1,44 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300,0,0" rel="stylesheet">
+
+<h2>Type and icons</h2>
+<p class="subtitle">Same floating bar + quick-settings panel + notification, four UI fonts. Icons in all: Material Symbols <em>Outlined</em> at weight 300 (thin line style, same package you have, no rounded fill).</p>
+
+<style>
+  .ty{position:relative;height:235px;background:#333333;border-radius:4px;overflow:hidden;color:#d4d4d4;font-size:12.5px}
+  .ty .ms{font-family:"Material Symbols Outlined";font-size:16px;font-weight:300;line-height:1;font-variation-settings:'wght' 300,'opsz' 20}
+  .ty .bar{position:absolute;left:8px;right:8px;top:8px;height:30px;background:#252525;border:1px solid #333;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+  .ty .ws{display:flex;gap:5px;align-items:center}.ty .ws i{width:6px;height:6px;border-radius:50%;background:#5c5c5c;display:inline-block}.ty .ws i.on{width:16px;border-radius:3px;background:#d4d4d4}
+  .ty .r{display:flex;gap:10px;align-items:center}
+  .ty .pan{position:absolute;right:8px;top:46px;width:245px;background:#252525;border:1px solid #333;border-radius:4px;padding:12px}
+  .ty .h{font-weight:600;font-size:13px;margin-bottom:8px}
+  .ty .row{display:flex;align-items:center;gap:8px;margin:6px 0}.ty .row .grow{flex:1}.ty .m{color:#9a9a9a;font-variant-numeric:tabular-nums}
+  .ty .sl{height:4px;background:#333;border-radius:2px;margin:2px 0 8px 24px}.ty .sl i{display:block;height:100%;background:#d4d4d4;border-radius:2px}
+  .ty .n{position:absolute;left:8px;top:46px;width:230px;background:#252525;border:1px solid #333;border-radius:4px;padding:10px 12px}
+  .ty .n .a{color:#9a9a9a;font-size:11.5px;display:flex;justify-content:space-between;margin-bottom:4px}
+</style>
+
+<div class="cards" id="fonts"></div>
+<script>
+const F = [
+  ["inter","Inter","Neutral workhorse, very legible small, tabular figures. The default 'serious UI' font."],
+  ["plex","IBM Plex Sans","A bit more character and engineered feel; slightly wider, distinctive 'g' and 'a'."],
+  ["geist","Geist","Vercel's grotesk: tighter, more contemporary/technical, pairs naturally with mono."],
+  ["mono","JetBrains Mono","Your current font. Shell matches the terminal exactly; denser, more 'tool' than 'OS'."],
+];
+const fam = {inter:"Inter",plex:"'IBM Plex Sans'",geist:"Geist",mono:"'JetBrains Mono'"};
+const el = document.getElementById("fonts");
+for (const [k,n,d] of F) el.insertAdjacentHTML("beforeend", `
+<div class="card" data-choice="${k}" onclick="toggleSelect(this)">
+ <div class="card-image"><div class="ty" style="font-family:${fam[k]}">
+  <div class="bar"><div class="ws"><i class="on"></i><i></i><i></i><i></i></div><div>Mon 7 Dec&nbsp;&nbsp;18:42</div>
+   <div class="r"><span class="ms">volume_up</span><span class="ms">wifi</span><span class="ms">bluetooth</span><span class="ms">battery_5_bar</span><span>81%</span></div></div>
+  <div class="n"><div class="a"><span>nixos-rebuild</span><span>now</span></div><b style="font-weight:600">Switch finished</b><div class="m">Generation 412 activated in 41 s</div></div>
+  <div class="pan"><div class="h">Quick settings</div>
+   <div class="row"><span class="ms">volume_up</span><span class="grow">Speakers</span><span class="m">62%</span></div><div class="sl"><i style="width:62%"></i></div>
+   <div class="row"><span class="ms">wifi</span><span class="grow">home</span><span class="m">−52 dBm</span></div>
+   <div class="row"><span class="ms">battery_5_bar</span><span class="grow">Discharging</span><span class="m">3 h 20 m</span></div>
+  </div>
+ </div></div>
+ <div class="card-body"><h3>${n}</h3><p>${d}</p></div></div>`);
+</script>

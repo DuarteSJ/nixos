@@ -5,10 +5,9 @@
   options.vars = {
     rounding = lib.mkOption {
       description = ''
-        Surface corner radius: hyprland windows, notifications, the
-        launcher.  On the Hyprland side it enters through the single
-        `baseline` table in home/laptop/desktop/hyprland/default.nix, which feeds
-        the static config, focus mode's restore and the gap keys alike.
+        Surface corner radius: notifications, the launcher.  (Hyprland
+        windows are square: see `baseline` in
+        home/laptop/desktop/hyprland/default.nix.)
 
         Anything nested INSIDE a surface (the launcher's inner boxes, the bar's
         recording chip, the Spotify panel) is a local aesthetic choice and is

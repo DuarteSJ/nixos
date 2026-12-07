@@ -8,7 +8,6 @@
   lib,
   inline,
   baseline,
-  base02,
   monitorManager,
   qsIpc,
 }: let
@@ -34,25 +33,9 @@
     then 0.5
     else gaps_in / (gaps_out * 1.0);
 
-  # Focus mode: everything the baseline sets, flattened.  Same keys as the
-  # baseline (plus dim_strength, inert once dim_inactive is off again), so
-  # hl.config(BASELINE) undoes it completely.
-  focus = {
-    animations.enabled = false;
-    general = {
-      gaps_in = 0;
-      gaps_out = 0;
-      col = {
-        active_border = "rgba(${base02}aa)";
-        inactive_border = "rgba(${base02}aa)";
-      };
-    };
-    decoration = {
-      rounding = 0;
-      dim_inactive = true;
-      dim_strength = 0.15;
-    };
-  };
+  # Focus mode: the baseline without animations.  Same keys as the baseline,
+  # so hl.config(BASELINE) undoes it completely.
+  focus = lib.recursiveUpdate baseline {animations.enabled = false;};
 in {
   # Productivity toggle: persistent state lives in the closure upvalue, config
   # applied natively via hl.config — no /tmp, no subprocess, no hyprctl eval.
