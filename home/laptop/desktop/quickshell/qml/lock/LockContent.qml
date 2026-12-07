@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
+import Quickshell.Hyprland
 import Quickshell.Services.Mpris
 import qs.services
 import qs.components
@@ -32,7 +33,14 @@ Item {
     }
 
     // ── background ──────────────────────────────────────────────────────
-    Water { id: water; anchors.fill: parent; still: Shell.wallpaperStatic }
+    // The same spot of water as the workspace this monitor was showing.
+    readonly property var monitor: Hyprland.monitors.values.find(m => m.name === Screen.name) ?? null
+    Water {
+        id: water
+        anchors.fill: parent
+        still: Shell.wallpaperStatic
+        pan: Math.max(0, (root.monitor?.activeWorkspace?.id ?? 1) - 1) * width
+    }
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
