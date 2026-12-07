@@ -7,8 +7,13 @@ import qs.services
 import qs.bar
 import qs.overlays
 import qs.lock
+import qs.wallpaper
 
 ShellRoot {
+    Variants {
+        model: Quickshell.screens
+        delegate: Wallpaper {}
+    }
     Variants {
         model: Quickshell.screens
         delegate: Bar {}

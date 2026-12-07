@@ -1,8 +1,9 @@
-# Quickshell desktop shell: top bar, session menu, app launcher, lock screen,
-# notification daemon and volume/brightness pop-up (replaces waybar, rofi,
-# dunst and hyprlock).  QML lives in ./qml (one folder per area, imported as
-# `qs.<folder>`); only services/Theme.qml is generated, from
-# the palette and vars, so the shell never hardcodes a colour.
+# Quickshell desktop shell: wallpaper (water), top bar, session menu, app
+# launcher, lock screen, notification daemon and volume/brightness pop-up
+# (replaces hyprpaper, waybar, rofi, dunst and hyprlock).  QML lives in
+# ./qml (one folder per area, imported as `qs.<folder>`); only
+# services/Theme.qml is generated, from the palette and vars, so the shell
+# never hardcodes a colour.
 #
 #   qs -c shell ipc call bar     toggle|reveal|hide|focusOn|focusOff   ("show" is swallowed by the qs CLI)
 #   qs -c shell ipc call session toggle|open

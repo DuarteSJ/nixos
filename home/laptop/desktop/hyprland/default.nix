@@ -3,13 +3,12 @@
   pkgs,
   lib,
   notifyPkg,
-  wallpaper, # from ./wallpaper (_module.args)
   ...
 }: let
   inherit (config) monitors;
   inherit (monitors) outputs profiles announceUnknown;
   inherit (config) vars;
-  inherit (config.colorScheme.palette) base0D base0C base02;
+  inherit (config.colorScheme.palette) base00 base0D base0C base02;
 
   # Outer gap: windows to screen edge.  Inner gap: between tiled windows;
   # any value works, the gap +/- keys keep the inner:outer ratio as they
@@ -75,7 +74,6 @@
 
   bind = import ./keybinds.nix {
     inherit lib helpers scripts luaActions vars qsIpc;
-    wallpaperPkg = wallpaper.package;
   };
 
   # Shared head of `extraConfig`.
@@ -123,22 +121,18 @@
   # between timeouts:
   #   1. monitor profile match (geometry/workspaces/disables; also arms the
   #      monitor manager's settling-window close),
-  #   2. wallpapers for whatever is live after that,
-  #   3. a load reset prodToggle and the config to baseline; bring the bar's
+  #   2. a load reset prodToggle and the config to baseline; bring the bar's
   #      focus-mode hide in line (harmless before Quickshell is up).
   startup = ''
     keep(hl.timer(function()
       _G.hlMonitorFirstPass()
-      _G.hlWallpapers()
       hl.exec_cmd("${qsIpc} bar focusOff")
     end, { timeout = 500, type = "oneshot" }))
   '';
 in {
   # monitors: the `monitors` option schema + this machine's profiles.
-  # wallpaper: hyprpaper daemon + `wallpaper` on PATH.
   imports = [
     ./monitors
-    ./wallpaper
   ];
 
   wayland.windowManager.hyprland = {
@@ -188,6 +182,8 @@ in {
               disable_hyprland_logo = true;
               disable_splash_rendering = true;
               force_default_wallpaper = 0;
+              # What shows before Quickshell draws the wallpaper (or if it dies).
+              background_color = "rgb(${base00})";
               # The lock screen is quickshell's (LockScreen.qml): if the shell
               # dies while locked, its restarted instance takes the lock back
               # instead of leaving Hyprland's "lock client died" screen.
@@ -301,6 +297,11 @@ in {
               match = {namespace = "^qs-attached$";};
               no_anim = true;
             }
+            # The wallpaper (Wallpaper.qml) should just be there, not fade in.
+            {
+              match = {namespace = "^qs-wallpaper$";};
+              no_anim = true;
+            }
           ];
         }
       ];
@@ -370,7 +371,6 @@ in {
     extraConfig = lib.concatStringsSep "\n" [
       handlesPrelude
       monitorManager.topLevel
-      wallpaper.setup
       luaActions.topLevel
       startup
     ];

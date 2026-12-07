@@ -6,7 +6,6 @@
   luaActions,
   vars,
   qsIpc,
-  wallpaperPkg,
 }: let
   inherit (helpers) inline modKey modShiftKey bareKey exec focusDir swapDir focusWs moveToWs moveToSpecial toggleSpecial resizeBy kb kbo;
   inherit (scripts) toggleMic;
@@ -146,7 +145,6 @@ in
     (kb (modKey "N") (exec "${lib.getExe toggleMic}"))
     (kb (modShiftKey "P") (exec "${qs} session toggle"))
     (kb (modKey "W") (exec "${qs} dashboard toggle")) # all status panels
-    (kb (modShiftKey "N") (exec "${lib.getExe wallpaperPkg} next")) # cycle wallpaper
     (kb (modKey "X") (exec "hyprshot -z -m region"))
     (kb (modShiftKey "X") (exec "screenrec"))
     (kb (modShiftKey "O") monitorStatus) # which monitor profile is active
