@@ -4,8 +4,9 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.services
 
-// The wallpaper: still water in the theme's colours (shaders/water.frag),
-// one per monitor, on Hyprland's background layer.  Moving the mouse over
+// The wallpaper: still water (shaders/water.frag) in the colours of the old
+// minimal-mountain image -- slate water, its blue sky reflected along the
+// top -- one per monitor, on Hyprland's background layer.  Moving the mouse over
 // bare desktop trails small ripples; a click drops a bigger one.
 //
 // It only animates when it can be seen: smoothly on an empty workspace or
@@ -56,9 +57,12 @@ PanelWindow {
 
         property vector2d res: Qt.vector2d(width, height)
         property real time: 0
-        property color deep: Qt.darker(Theme.bg, 1.45)
-        property color shallow: Qt.tint(Theme.overlay, Qt.rgba(Theme.teal.r, Theme.teal.g, Theme.teal.b, 0.10))
-        property color light: Theme.teal
+        // After the old minimal-mountain wallpaper: slate water (base03)
+        // with base01 shadows, its blue sky reflected across the top.
+        property color deep: Theme.surface
+        property color shallow: Theme.subtle
+        property color sky: Theme.sky
+        property color light: Qt.lighter(Theme.sky, 1.35)
         property color crest: Theme.fgBright
         property vector4d r0; property vector4d r1; property vector4d r2; property vector4d r3
         property vector4d r4; property vector4d r5; property vector4d r6; property vector4d r7

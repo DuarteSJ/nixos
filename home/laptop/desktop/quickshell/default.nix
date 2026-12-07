@@ -44,6 +44,7 @@
         readonly property color teal: "#${c.base0C}"
         readonly property color blue: "#${c.base0D}"
         readonly property color purple: "#${c.base0E}"
+        readonly property color sky: "#${c.base0F}"         // wallpaper sky (Nord: frost blue)
         readonly property color accent: "#${c.base0C}"
 
         readonly property string font: "${vars.font.name}"

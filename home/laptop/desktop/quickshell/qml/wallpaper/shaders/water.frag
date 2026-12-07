@@ -12,8 +12,9 @@ layout(std140, binding = 0) uniform buf {
     float qt_Opacity;
     vec2 res;          // px
     float time;        // s
-    vec4 deep;         // darkest water
-    vec4 shallow;      // lightest water
+    vec4 deep;         // shadowed water
+    vec4 shallow;      // open water
+    vec4 sky;          // sky reflected near the top
     vec4 light;        // caustics
     vec4 crest;        // ripple highlights
     // Ripples: x, y (px), start time (s), strength (0 = unused).
@@ -89,11 +90,20 @@ void main() {
 
     // Depth: slow drifting patches, darker towards the bottom.
     float depth = fbm(uv * 1.6 + vec2(t * 0.012, -t * 0.008));
-    float grad = smoothstep(1.1, -0.1, qt_TexCoord0.y);
-    vec3 col = mix(deep.rgb, shallow.rgb, clamp(depth * 0.55 + grad * 0.45, 0.0, 1.0));
+    // Shadowed in the middle, lighter towards the bottom (like the old
+    // wallpaper's foreground).
+    float lift = smoothstep(0.45, 1.0, qt_TexCoord0.y) * 0.35;
+    vec3 col = mix(deep.rgb, shallow.rgb, clamp(0.25 + depth * 0.85 + lift, 0.0, 1.0));
+
+    // The sky reflects in the far water: a band across the top, bluest at
+    // the edge, wobbling with the ripples (q, not p).
+    float y = q.y / res.y + (noise(vec2(q.x / res.y * 3.0, t * 0.05)) - 0.5) * 0.03;
+    col = mix(col, sky.rgb, smoothstep(0.48, 0.0, y) * 0.95);
 
     // Caustics, faint, a little stronger where the water is shallow.
-    float c = caustic(uv * 1.15 + vec2(0.0, t * 0.004), t * 0.22);
+    // (Warped, so the tiling pattern never visibly repeats.)
+    vec2 warp = vec2(fbm(uv * 0.7 + 1.7), fbm(uv * 0.7 + 8.3)) - 0.5;
+    float c = caustic(uv * 1.15 + warp * 0.9 + vec2(0.0, t * 0.004), t * 0.22);
     col += light.rgb * c * (0.10 + 0.10 * depth);
 
     // Ripple crests catch the light; their slopes shade the water a touch.
@@ -102,7 +112,7 @@ void main() {
 
     // Vignette.
     vec2 v = qt_TexCoord0 - 0.5;
-    col *= 1.0 - dot(v, v) * 0.55;
+    col *= 1.0 - dot(v, v) * 0.12;
 
     fragColor = vec4(col, 1.0) * qt_Opacity;
 }
