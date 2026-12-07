@@ -121,7 +121,8 @@ in {
   # win.fullscreen is the internal eFullscreenMode bitmask (0 none,
   # 1 maximized, 2 fullscreen); unset must name the mode actually active or
   # it no-ops.  A fullscreened float stays floating underneath, so leaving
-  # fullscreen also unfloats to land back on tiled.
+  # fullscreen also unfloats to land back on tiled.  Each step announces the
+  # new mode (one notification slot, so fast presses update it in place).
   cycleWindowMode = inline ''
     function()
       local win = hl.get_active_window()
@@ -134,10 +135,13 @@ in {
         if win.floating then
           hl.dispatch(hl.dsp.window.float({ action = "unset" }))
         end
+        notify({ r = "window", t = 1500 }, "Window", "Tiled")
       elseif win.floating then
         hl.dispatch(hl.dsp.window.fullscreen({ action = "set" }))
+        notify({ r = "window", t = 1500 }, "Window", "Fullscreen")
       else
         hl.dispatch(hl.dsp.window.float({ action = "set" }))
+        notify({ r = "window", t = 1500 }, "Window", "Floating")
       end
     end'';
 
