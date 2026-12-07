@@ -6,9 +6,9 @@ import qs.services
 // strength) drops a ripple.  Used as the wallpaper (Wallpaper.qml) and as
 // the lock screen's background (LockContent.qml).
 //
-// Animates smoothly while `smooth` or while ripples spread, otherwise at
-// 10 fps; not at all while `paused`.  `still` is the static version: frozen,
-// and clicks don't ripple it.
+// Animates at 30 fps while `smooth` or while ripples spread (slow water
+// needs no more), otherwise at 10 fps; not at all while `paused`.  `still`
+// is the static version: frozen, and clicks don't ripple it.
 Item {
     id: root
 
@@ -30,15 +30,18 @@ Item {
     onStillChanged: if (still) { for (let i = 0; i < 8; i++) water["r" + i] = Qt.vector4d(0, 0, 0, 0); lastRipple = -100; }
 
     readonly property bool rippling: water.time - lastRipple < 3.5
-    FrameAnimation {
-        running: root.visible && !root.paused && !root.still && (root.smooth || root.rippling)
-        onTriggered: water.time += Math.min(frameTime, 0.05)
-    }
+    // Time follows the clock, so a late tick doesn't slow the water down.
+    property real lastTick: 0
     Timer {
-        running: root.visible && !root.paused && !root.still && !root.smooth && !root.rippling
-        interval: 100
+        running: root.visible && !root.paused && !root.still
+        interval: root.smooth || root.rippling ? 33 : 100
         repeat: true
-        onTriggered: water.time += 0.1
+        onRunningChanged: root.lastTick = Date.now()
+        onTriggered: {
+            const now = Date.now();
+            water.time += Math.min(0.15, (now - root.lastTick) / 1000);
+            root.lastTick = now;
+        }
     }
 
     ShaderEffect {

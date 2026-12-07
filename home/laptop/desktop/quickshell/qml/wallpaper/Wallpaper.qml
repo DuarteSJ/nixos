@@ -8,7 +8,7 @@ import qs.services
 // background layer.  Clicking bare desktop drops a ripple.  Super+Shift+N
 // switches it to the static version and back (Shell.wallpaperStatic).
 //
-// It only animates when it can be seen: smoothly on an empty workspace or
+// It only animates when it can be seen: at 30 fps on an empty workspace or
 // while ripples spread, slowly (10 fps) behind windows, not at all under a
 // fullscreen window or the lock screen (which draws its own).
 PanelWindow {
