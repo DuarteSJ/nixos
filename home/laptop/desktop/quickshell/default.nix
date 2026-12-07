@@ -12,6 +12,7 @@
 #   qs -c shell ipc call osd      brightness
 #   qs -c shell ipc call rec     start|stop
 #   qs -c shell ipc call lock    lock|preview   (preview: same screen, no lock)
+#   qs -c shell ipc call wallpaper toggle    (static / animated water)
 {
   config,
   lib,

@@ -32,7 +32,7 @@ Item {
     }
 
     // ── background ──────────────────────────────────────────────────────
-    Water { id: water; anchors.fill: parent }
+    Water { id: water; anchors.fill: parent; still: Shell.wallpaperStatic }
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {

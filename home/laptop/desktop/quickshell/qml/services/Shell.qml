@@ -17,6 +17,19 @@ Singleton {
     property string dashboardScreen: ""  // ...on this monitor (focused at toggle)
     property bool locked: false          // real session lock (LockScreen.qml)
     property bool lockPreview: false     // the same screen, no lock
+    // The water (wallpaper and lock screen) still or moving; Super+Shift+N.
+    // Remembered across restarts.
+    property bool wallpaperStatic: false
+    function toggleWallpaper() {
+        wallpaperStatic = !wallpaperStatic;
+        wallpaperMode.setText(wallpaperStatic ? "static" : "animated");
+    }
+    FileView {
+        id: wallpaperMode
+        path: Quickshell.statePath("wallpaper-mode")
+        printErrors: false
+        onLoaded: wallpaperStatic = text().trim() === "static"
+    }
 
     // Screen of the focused Hyprland monitor (popups open there).
     readonly property var focusedScreen:

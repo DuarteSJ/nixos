@@ -5,7 +5,8 @@ import Quickshell.Hyprland
 import qs.services
 
 // The wallpaper: the water (Water.qml), one per monitor, on Hyprland's
-// background layer.  Clicking bare desktop drops a ripple.
+// background layer.  Clicking bare desktop drops a ripple.  Super+Shift+N
+// switches it to the static version and back (Shell.wallpaperStatic).
 //
 // It only animates when it can be seen: smoothly on an empty workspace or
 // while ripples spread, slowly (10 fps) behind windows, not at all under a
@@ -29,6 +30,7 @@ PanelWindow {
         id: water
         anchors.fill: parent
         paused: Shell.locked || (wall.workspace?.hasFullscreen ?? false)
+        still: Shell.wallpaperStatic
         smooth: (wall.workspace?.toplevels?.values?.length ?? 0) === 0
     }
 

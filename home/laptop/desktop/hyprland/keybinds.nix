@@ -145,6 +145,7 @@ in
     (kb (modKey "N") (exec "${lib.getExe toggleMic}"))
     (kb (modShiftKey "P") (exec "${qs} session toggle"))
     (kb (modKey "W") (exec "${qs} dashboard toggle")) # all status panels
+    (kb (modShiftKey "N") (exec "${qs} wallpaper toggle")) # static / animated wallpaper
     (kb (modKey "X") (exec "hyprshot -z -m region"))
     (kb (modShiftKey "X") (exec "screenrec"))
     (kb (modShiftKey "O") monitorStatus) # which monitor profile is active

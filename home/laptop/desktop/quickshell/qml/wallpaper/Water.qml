@@ -7,29 +7,35 @@ import qs.services
 // the lock screen's background (LockContent.qml).
 //
 // Animates smoothly while `smooth` or while ripples spread, otherwise at
-// 10 fps; not at all while `paused`.
+// 10 fps; not at all while `paused`.  `still` is the static version: frozen,
+// and clicks don't ripple it.
 Item {
     id: root
 
     property bool paused: false
     property bool smooth: true
+    property bool still: false
 
     // ── ripples: a ring of eight (x, y, start time, strength) ───────────
     property int next: 0
     property real lastRipple: -100
     function ripple(x, y, strength) {
+        if (still) return;
         water["r" + next] = Qt.vector4d(x, y, water.time, strength);
         next = (next + 1) % 8;
         lastRipple = water.time;
     }
 
+    // Going still mid-ripple would freeze the ring: clear them first.
+    onStillChanged: if (still) { for (let i = 0; i < 8; i++) water["r" + i] = Qt.vector4d(0, 0, 0, 0); lastRipple = -100; }
+
     readonly property bool rippling: water.time - lastRipple < 3.5
     FrameAnimation {
-        running: root.visible && !root.paused && (root.smooth || root.rippling)
+        running: root.visible && !root.paused && !root.still && (root.smooth || root.rippling)
         onTriggered: water.time += Math.min(frameTime, 0.05)
     }
     Timer {
-        running: root.visible && !root.paused && !root.smooth && !root.rippling
+        running: root.visible && !root.paused && !root.still && !root.smooth && !root.rippling
         interval: 100
         repeat: true
         onTriggered: water.time += 0.1

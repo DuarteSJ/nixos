@@ -68,6 +68,14 @@ ShellRoot {
         function preview(): void { Shell.lockPreview = !Shell.lockPreview; }
     }
     IpcHandler {
+        target: "wallpaper"
+        function toggle(): void {
+            Shell.toggleWallpaper();
+            Quickshell.execDetached(["notify", "-r", "wallpaper", "-t", "2000", "Wallpaper",
+                                     Shell.wallpaperStatic ? "Static" : "Animated"]);
+        }
+    }
+    IpcHandler {
         target: "rec"
         function start(): void { Shell.recording = true; }
         function stop(): void { Shell.recording = false; }
