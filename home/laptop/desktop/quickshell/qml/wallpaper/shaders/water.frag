@@ -1,7 +1,7 @@
 #version 440
 // Still water seen from above, in the theme's colours: a dark gradient
 // with slow drifting depth, faint caustic light, and up to eight ripples
-// (from the mouse) that bend the light and catch a highlight on their crest.
+// (from clicks) that bend the light and catch a highlight on their crest.
 // See ../Wallpaper.qml.
 
 layout(location = 0) in vec2 qt_TexCoord0;

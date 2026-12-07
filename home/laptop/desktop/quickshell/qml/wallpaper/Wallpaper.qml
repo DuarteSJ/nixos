@@ -6,8 +6,8 @@ import qs.services
 
 // The wallpaper: still water (shaders/water.frag) in the colours of the old
 // minimal-mountain image -- slate water, its blue sky reflected along the
-// top -- one per monitor, on Hyprland's background layer.  Moving the mouse over
-// bare desktop trails small ripples; a click drops a bigger one.
+// top -- one per monitor, on Hyprland's background layer.  Clicking bare
+// desktop drops a ripple.
 //
 // It only animates when it can be seen: smoothly on an empty workspace or
 // while ripples spread, slowly (10 fps) behind windows, not at all under a
@@ -71,18 +71,9 @@ PanelWindow {
         onStatusChanged: if (status === ShaderEffect.Error) console.warn("Wallpaper: water shader failed:", log)
     }
 
-    // Mouse on bare desktop: a small ripple every ~70 px of travel; a click
-    // drops a big one.
+    // A click on bare desktop drops a ripple.
     MouseArea {
         anchors.fill: parent
-        hoverEnabled: true
-        property real lx: -1e4
-        property real ly: -1e4
-        onPositionChanged: m => {
-            if (Math.hypot(m.x - lx, m.y - ly) < 70) return;
-            lx = m.x; ly = m.y;
-            wall.ripple(m.x, m.y, 0.35);
-        }
         onPressed: m => wall.ripple(m.x, m.y, 1.0)
     }
 }
