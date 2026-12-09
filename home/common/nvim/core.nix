@@ -45,24 +45,5 @@
       java.enable = true;
       markdown.enable = true;
     };
-    assistant.copilot = {
-      enable = true;
-      setupOpts = {
-        suggestion.auto_trigger = true;
-        panel.enabled = false;
-      };
-      mappings = {
-        suggestion.accept = "<C-l>";
-        # Panel is off, but nvf still binds its keys globally (<CR>, ]], [[,
-        # gr, <M-CR>) unless they are nulled.
-        panel = {
-          accept = null;
-          jumpNext = null;
-          jumpPrev = null;
-          refresh = null;
-          open = null;
-        };
-      };
-    };
   };
 }
