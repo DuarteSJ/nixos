@@ -29,7 +29,7 @@ Singleton {
     }
 
     // Workspace peek (WorkspacePeek.qml): shown while Super is held.  Hyprland
-    // binds Super down/up to `hl.dsp.event("peek:down"/"peek:up")`, which
+    // turns Super down/up into `hl.dsp.event("peek:down"/"peek:up")`, which
     // arrive here as `custom` events on its event socket: no process per
     // keypress.  Only after `peekDelay` ms of holding, so quick shortcuts
     // (Super+Q, Super+2...) don't flash it.

@@ -129,5 +129,17 @@ in {
       local who = (win and win.class) or "A window"
       notify({ u = "low" }, "Attention", who .. " needs attention")
     end))
+
+    -- Workspace peek (Shell.qml): Super down/up as custom events.  From the
+    -- raw key event rather than Super_L/Super_R release binds: since the
+    -- 0.57 keybind rewrite those miss the release after a Super+key bind
+    -- fires, leaving the strip stuck.  Key events arrive for every key,
+    -- bound or not.  133/134 are the xkb keycodes of Super_L/Super_R.
+    local SUPER = { [133] = true, [134] = true }
+    keep(hl.on("input.keyboard.key", function(code, _, state)
+      if SUPER[code] then
+        hl.dispatch(hl.dsp.event(state == 1 and "peek:down" or "peek:up"))
+      end
+    end))
   '';
 }

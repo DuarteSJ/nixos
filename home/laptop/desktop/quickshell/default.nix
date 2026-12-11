@@ -14,7 +14,7 @@
 #   qs -c shell ipc call wallpaper toggle    (static / animated water)
 #
 # The workspace peek is not IPC: Hyprland sends it `hl.dsp.event` custom
-# events on Super down/up (services/Shell.qml, hyprland/keybinds.nix).
+# events on Super down/up (services/Shell.qml, hyprland/lua-actions.nix).
 {
   config,
   lib,
