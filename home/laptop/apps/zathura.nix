@@ -18,10 +18,6 @@ in {
     options = {
       selection-clipboard = "clipboard";
 
-      # Recolor settings
-      recolor = false;
-      recolor-keephue = false;
-
       # Base colors
       default-bg = "#${colors.base00}";
       default-fg = "#${colors.base05}";

@@ -2,7 +2,9 @@
   config,
   pkgs,
   ...
-}: {
+}: let
+  c = config.colorScheme.palette;
+in {
   home.packages = [
     (pkgs.writeShellApplication {
       name = "screenrec";
@@ -37,14 +39,12 @@
 
         # Select region
         geometry=$(slurp -d \
-          -b "${config.colorScheme.palette.base00}66" \
-          -c "${config.colorScheme.palette.base0E}ff" \
-          -s "${config.colorScheme.palette.base0D}40" \
+          -b "${c.base00}66" \
+          -c "${c.base0E}ff" \
+          -s "${c.base0D}40" \
           -w 3 \
-          -B "${config.colorScheme.palette.base01}99" \
-        ) || {
-          exit 1
-        }
+          -B "${c.base01}99" \
+        ) || exit 1
 
         sleep 0.1
 

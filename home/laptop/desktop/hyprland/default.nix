@@ -36,22 +36,19 @@
   };
 
   # Animation entries share enabled/speed/bezier; override per-leaf via attrs.
-  mkAnim = attrs: {
-    _args = [
-      ({
-          enabled = true;
-          speed = 1;
-          bezier = "snap";
-        }
-        // attrs)
-    ];
-  };
+  mkAnim = attrs:
+    args ({
+        enabled = true;
+        speed = 1;
+        bezier = "snap";
+      }
+      // attrs);
 
   # ------------------------------------------------------------------
   # Sub-modules
   # ------------------------------------------------------------------
   helpers = import ./lib.nix {inherit lib;};
-  inherit (helpers) inline mkMonitor specOf;
+  inherit (helpers) args inline mkMonitor specOf;
 
   scripts = import ./scripts.nix {inherit pkgs notifyPkg;};
 
@@ -139,16 +136,12 @@ in {
       monitor =
         map mkMonitor (lib.attrValues outputs)
         ++ [
-          {
-            _args = [
-              {
-                output = "";
-                mode = "preferred";
-                position = "auto";
-                scale = 1;
-              }
-            ];
-          }
+          (args {
+            output = "";
+            mode = "preferred";
+            position = "auto";
+            scale = 1;
+          })
         ];
 
       # ---------------------------------------------------------------
@@ -231,46 +224,30 @@ in {
       # ---------------------------------------------------------------
       # Gestures
       # ---------------------------------------------------------------
-      gesture = [
+      gesture = map args [
         {
-          _args = [
-            {
-              fingers = 3;
-              direction = "horizontal";
-              action = "workspace";
-            }
-          ];
+          fingers = 3;
+          direction = "horizontal";
+          action = "workspace";
         }
         {
-          _args = [
-            {
-              fingers = 4;
-              direction = "horizontal";
-              action = "move";
-            }
-          ];
+          fingers = 4;
+          direction = "horizontal";
+          action = "move";
         }
         {
-          _args = [
-            {
-              fingers = 3;
-              direction = "vertical";
-              action = "special";
-              workspace_name = "music";
-            }
-          ];
+          fingers = 3;
+          direction = "vertical";
+          action = "special";
+          workspace_name = "music";
         }
         {
-          _args = [
-            {
-              fingers = 2;
-              direction = "pinch";
-              mods = "SUPER";
-              action = "cursorZoom";
-              zoom_level = 1;
-              mode = "live";
-            }
-          ];
+          fingers = 2;
+          direction = "pinch";
+          mods = "SUPER";
+          action = "cursorZoom";
+          zoom_level = 1;
+          mode = "live";
         }
       ];
 
@@ -278,57 +255,41 @@ in {
       # Window rules
       # ---------------------------------------------------------------
       layer_rule = [
-        {
-          _args = [
-            # The wallpaper (Wallpaper.qml) should just be there, not fade in.
-            {
-              match = {namespace = "^qs-wallpaper$";};
-              no_anim = true;
-            }
-            # The workspace peek and the dashboard fade themselves; Hyprland's
-            # own layer fade would only add lag on top.
-            {
-              match = {namespace = "^qs-(peek|dashboard)$";};
-              no_anim = true;
-            }
-          ];
-        }
+        (args {
+          # The wallpaper (Wallpaper.qml) should just be there, not fade in;
+          # the workspace peek and the dashboard fade themselves, so
+          # Hyprland's own layer fade would only add lag on top.
+          match = {namespace = "^qs-(wallpaper|peek|dashboard)$";};
+          no_anim = true;
+        })
       ];
 
-      window_rule = [
+      window_rule = map args [
         # Spotify reports its class as lowercase "spotify" (verified against
         # a live window via `hyprctl clients`); the first letter is bracketed
         # in case a future build capitalises it.  One rule, several effects.
         {
-          _args = [
-            {
-              name = "spotify-panel";
-              match = {class = "^[Ss]potify$";};
-              float = true;
-              size = "55% 65%";
-              center = true;
-              # Deliberately heavy, unlike vars.rounding: this is a floating
-              # media panel, not a tiled surface.  One site, so no token.
-              rounding = 20;
-            }
-          ];
+          name = "spotify-panel";
+          match = {class = "^[Ss]potify$";};
+          float = true;
+          size = "55% 65%";
+          center = true;
+          # Deliberately heavy, unlike vars.rounding: this is a floating
+          # media panel, not a tiled surface.  One site, so no token.
+          rounding = 20;
         }
         # Deny focus to XWayland phantom surfaces so
         # they can't steal focus from the active window.
         {
-          _args = [
-            {
-              match = {
-                class = "^$";
-                title = "^$";
-                xwayland = true;
-                float = true;
-                fullscreen = false;
-                pin = false;
-              };
-              no_focus = true;
-            }
-          ];
+          match = {
+            class = "^$";
+            title = "^$";
+            xwayland = true;
+            float = true;
+            fullscreen = false;
+            pin = false;
+          };
+          no_focus = true;
         }
       ];
 
@@ -337,14 +298,10 @@ in {
       # regular ones pinned at runtime by monitor-manager)
       # ---------------------------------------------------------------
       workspace_rule = [
-        {
-          _args = [
-            {
-              workspace = "special:music";
-              on_created_empty = "spotify";
-            }
-          ];
-        }
+        (args {
+          workspace = "special:music";
+          on_created_empty = "spotify";
+        })
       ];
 
       # ---------------------------------------------------------------

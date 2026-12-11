@@ -13,15 +13,6 @@
         type = types.str;
         default = "ansi";
       };
-      wallpapers = mkOption {
-        description = ''
-          Absolute path of this scheme's wallpaper directory, holding
-          `horizontal/` and `vertical/` subdirectories (picked per monitor
-          orientation).  Outside the store: the images aren't in this repo.
-        '';
-        type = types.str;
-        example = "/home/me/Pictures/wallpapers/nord";
-      };
       nvf = mkOption {
         description = "nvf vim.theme settings for this scheme (merged into programs.nvf.settings.vim.theme); at minimum the theme name.";
         type = types.attrsOf types.anything;
@@ -37,7 +28,6 @@
   builtinSchemes = {
     nord = {
       batTheme = "Nord";
-      wallpapers = "${config.home.homeDirectory}/Pictures/wallpapers/nord";
       nvf = {name = "nord";};
       palette = {
         base00 = "2E3440";

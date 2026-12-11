@@ -20,7 +20,6 @@
       if type(g) == "table" then return g.top or g.left or 0 end
       return g or 0
     end)()'';
-
 in {
   # Animation toggle (Super+/): animations off and back on, nothing else.
   # State lives in the closure upvalue; a config reload starts it again from

@@ -1,7 +1,0 @@
-{"type":"server-started","port":62851,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:62851","screen_dir":"/home/duartesj/nixos/.superpowers/brainstorm/27910-1796671371/content","state_dir":"/home/duartesj/nixos/.superpowers/brainstorm/27910-1796671371/state"}
-{"type":"screen-added","file":"/home/duartesj/nixos/.superpowers/brainstorm/27910-1796671371/content/futur-direction.html"}
-{"type":"screen-added","file":"/home/duartesj/nixos/.superpowers/brainstorm/27910-1796671371/content/nature-direction.html"}
-{"type":"screen-added","file":"/home/duartesj/nixos/.superpowers/brainstorm/27910-1796671371/content/nature-v2.html"}
-{"type":"screen-added","file":"/home/duartesj/nixos/.superpowers/brainstorm/27910-1796671371/content/koi-chrome.html"}
-{"type":"screen-added","file":"/home/duartesj/nixos/.superpowers/brainstorm/27910-1796671371/content/scenes-v3.html"}
-{"type":"server-stopped","reason":"idle timeout"}

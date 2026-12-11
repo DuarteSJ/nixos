@@ -6,7 +6,6 @@
 }: let
   colors = config.colorScheme.palette;
 
-  # NOTE: Sidebery is NOT installed declaratively here
   nixSnowflakeIcon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
 in {
   programs.firefox = {
@@ -31,7 +30,6 @@ in {
         "browser.download.useDownloadDir" = false;
         "browser.download.always_ask_before_handling_new_types" = true;
         "browser.download.open_pdf_attachments_inline" = true;
-        "pdfjs.disabled" = false;
         "browser.helperApps.neverAsk.openFile" = "application/pdf,text/plain,text/html,application/json,image/png,image/jpeg,image/gif,audio/mpeg,audio/ogg,video/mp4,video/webm";
 
         # Performance
@@ -41,7 +39,7 @@ in {
         "sidebar.revamp" = false;
         "sidebar.verticalTabs" = false;
 
-        # Enable dark theme
+        # Dark compact theme (private windows keep the normal one)
         "browser.theme.dark-private-windows" = false;
         "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
 
@@ -216,47 +214,19 @@ in {
         default = "ddg";
         engines = {
           "Nix Packages" = {
-            urls = [
-              {
-                template = "https://search.nixos.org/packages";
-                params = [
-                  {
-                    name = "type";
-                    value = "packages";
-                  }
-                  {
-                    name = "query";
-                    value = "{searchTerms}";
-                  }
-                ];
-              }
-            ];
+            urls = [{template = "https://search.nixos.org/packages?type=packages&query={searchTerms}";}];
             icon = nixSnowflakeIcon;
             definedAliases = ["@np"];
           };
 
           "Home Manager" = {
-            urls = [
-              {
-                template = "https://mynixos.com/home-manager/options/programs.{searchTerms}";
-              }
-            ];
+            urls = [{template = "https://mynixos.com/home-manager/options/programs.{searchTerms}";}];
             icon = nixSnowflakeIcon;
             definedAliases = ["@hm"];
           };
 
           "reddit" = {
-            urls = [
-              {
-                template = "https://www.reddit.com/search";
-                params = [
-                  {
-                    name = "q";
-                    value = "{searchTerms}";
-                  }
-                ];
-              }
-            ];
+            urls = [{template = "https://www.reddit.com/search?q={searchTerms}";}];
             icon = "https://www.reddit.com/favicon.ico";
             updateInterval = 24 * 60 * 60 * 1000;
             definedAliases = ["@r"];

@@ -95,43 +95,20 @@ in {
         };
       };
     };
-    keymaps = [
-      {
+    keymaps =
+      lib.mapAttrsToList (key: cmd: {
         mode = "n";
-        key = "<leader>on";
-        action = ":Obsidian new<CR>";
-      }
-      {
-        mode = "n";
-        key = "<leader>oo";
-        action = ":Obsidian quick_switch<CR>";
-      }
-      {
-        mode = "n";
-        key = "<leader>os";
-        action = ":Obsidian search<CR>";
-      }
-      {
-        mode = "n";
-        key = "<leader>od";
-        action = ":Obsidian today<CR>";
-      }
-      {
-        mode = "n";
-        key = "<leader>ob";
-        action = ":Obsidian backlinks<CR>";
-      }
-      {
-        mode = "n";
-        key = "<leader>ol";
-        action = ":Obsidian links<CR>";
-      }
-      {
-        mode = "n";
-        key = "<leader>ot";
-        action = ":Obsidian new_from_template<CR>";
-      }
-    ];
+        key = "<leader>o${key}";
+        action = ":Obsidian ${cmd}<CR>";
+      }) {
+        n = "new";
+        o = "quick_switch";
+        s = "search";
+        d = "today";
+        b = "backlinks";
+        l = "links";
+        t = "new_from_template";
+      };
   };
   # Shell shortcuts, here rather than in terminal/shell so they only exist
   # where obsidian.nvim does (bash and zsh both read home.shellAliases).
