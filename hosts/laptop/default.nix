@@ -13,16 +13,7 @@
   networking.hostName = "laptop";
   system.stateVersion = "26.05";
 
-  programs = {
-    hyprland.enable = true;
-    steam.enable = true;
-    # Only active while a `gamemoderun`-wrapped process runs (set per game in
-    # Steam launch options).
-    gamemode.enable = true;
-  };
-
-  # Group created by gamemode above.
-  users.users.duartesj.extraGroups = ["gamemode"];
+  programs.hyprland.enable = true;
 
   services.printing.enable = true;
 

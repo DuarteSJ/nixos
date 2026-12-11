@@ -8,12 +8,10 @@
     };
     graphics = {
       enable = true;
-      enable32Bit = true;
       # VA-API for the Intel iGPU that drives the displays (i7-11850H, Tiger
       # Lake / Gen12: iHD; the legacy i965 driver stops at Gen9).  libva picks
       # iHD on its own, so Firefox/mpv decode there and the dGPU stays asleep.
       extraPackages = [pkgs.intel-media-driver];
-      extraPackages32 = [pkgs.driversi686Linux.intel-media-driver];
     };
     nvidia = {
       modesetting.enable = true;
@@ -62,7 +60,6 @@
     pipewire = {
       enable = true;
       alsa.enable = true;
-      alsa.support32Bit = true;
       pulse.enable = true;
     };
 
