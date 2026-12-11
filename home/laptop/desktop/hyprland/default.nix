@@ -5,8 +5,6 @@
   notifyPkg,
   ...
 }: let
-  inherit (config) monitors;
-  inherit (monitors) outputs profiles announceUnknown;
   inherit (config) vars;
   inherit (config.colorScheme.palette) base00 base02;
 
@@ -48,19 +46,17 @@
   # Sub-modules
   # ------------------------------------------------------------------
   helpers = import ./lib.nix {inherit lib;};
-  inherit (helpers) args inline mkMonitor specOf;
+  inherit (helpers) args inline;
 
   scripts = import ./scripts.nix {inherit pkgs notifyPkg;};
 
-  monitorManager = import ./monitors/manager.nix {
-    inherit lib specOf outputs profiles announceUnknown;
-  };
+  monitors = import ./monitors.nix {inherit lib args;};
 
   # Quickshell IPC prefix, absolute so it doesn't depend on Hyprland's PATH.
   qsIpc = "${lib.getExe' pkgs.quickshell "qs"} -c shell ipc call";
 
   luaActions = import ./lua-actions.nix {
-    inherit lib inline baseline monitorManager;
+    inherit lib inline baseline;
   };
 
   bind = import ./keybinds.nix {
@@ -105,22 +101,7 @@
       hl.exec_cmd(table.concat(cmd, " "))
     end
   '';
-
-  # Runs once per config load, after every topLevel has defined its pieces.
-  # Monitors are not up yet while the config is first parsed, hence the
-  # delay: monitor profile match (geometry/workspaces/disables; also arms
-  # the monitor manager's settling-window close).
-  startup = ''
-    keep(hl.timer(function()
-      _G.hlMonitorFirstPass()
-    end, { timeout = 500, type = "oneshot" }))
-  '';
 in {
-  # monitors: the `monitors` option schema + this machine's profiles.
-  imports = [
-    ./monitors
-  ];
-
   wayland.windowManager.hyprland = {
     enable = true;
     settings = {
@@ -130,19 +111,9 @@ in {
       # ---------------------------------------------------------------
       # Monitors
       # ---------------------------------------------------------------
-      # Static per-output geometry + a catch-all so an unconfigured display
-      # lights up on its own (preferred mode, auto position).  The runtime
-      # profile layer only overrides what a matched profile names.
-      monitor =
-        map mkMonitor (lib.attrValues outputs)
-        ++ [
-          (args {
-            output = "";
-            mode = "preferred";
-            position = "auto";
-            scale = 1;
-          })
-        ];
+      # Static geometry; which output is on is decided at runtime
+      # (monitors.nix).
+      monitor = monitors.rules;
 
       # ---------------------------------------------------------------
       # Bulk config: general / decoration / dwindle / binds / misc / input.
@@ -294,8 +265,7 @@ in {
       ];
 
       # ---------------------------------------------------------------
-      # Workspace rules (special workspaces only;
-      # regular ones pinned at runtime by monitor-manager)
+      # Workspace rules (special workspaces only)
       # ---------------------------------------------------------------
       workspace_rule = [
         (args {
@@ -310,15 +280,12 @@ in {
       inherit bind;
     };
 
-    # Raw Lua appended after `settings`, so the static monitor rules above are
-    # already applied when this runs.  Home Manager re-emits the whole file on
-    # rebuild and Hyprland re-executes it on every reload, which is what makes
-    # profile matching here self-healing.
+    # Raw Lua appended after `settings`; Hyprland re-runs the whole file on
+    # every reload.
     extraConfig = lib.concatStringsSep "\n" [
       handlesPrelude
-      monitorManager.topLevel
+      monitors.topLevel
       luaActions.topLevel
-      startup
     ];
   };
 }

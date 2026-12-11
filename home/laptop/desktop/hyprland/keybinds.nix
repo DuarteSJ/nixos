@@ -18,7 +18,7 @@
     ignore_mods = true;
     locked = true;
   };
-  inherit (luaActions) animToggle incGaps decGaps cursorZoom cycleLayout cycleWindowMode monitorStatus;
+  inherit (luaActions) animToggle incGaps decGaps cursorZoom cycleLayout cycleWindowMode;
 
   # 1..10 → keys 1..9,0; SUPER+N focus, SUPER+SHIFT+N move
   numWsBinds = lib.flatten (lib.genList (i: let
@@ -142,7 +142,6 @@ in
     (kb (modShiftKey "N") (exec "${qsIpc} wallpaper toggle")) # static / animated wallpaper
     (kb (modKey "X") (exec "hyprshot -z -m region"))
     (kb (modShiftKey "X") (exec "screenrec"))
-    (kb (modShiftKey "O") monitorStatus) # which monitor profile is active
 
     # Cursor magnifier: SUPER+scroll (step 0.5, clamp 1..3)
     (kb (modKey "mouse_down") cursorZoom.zoomIn)

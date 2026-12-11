@@ -11,8 +11,8 @@ in {
   programs.firefox = {
     enable = true;
 
-    # firefox-151 wrapper forces MOZ_LEGACY_PROFILES=1 (reads ~/.mozilla/firefox),
-    # but HM 26.05 defaults configPath to XDG ~/.config/mozilla/firefox.
+    # The firefox wrapper forces MOZ_LEGACY_PROFILES=1 (reads ~/.mozilla/firefox;
+    # still so in 161), but HM defaults configPath to XDG ~/.config/mozilla/firefox.
     # Pin to legacy so managed prefs land where Firefox actually reads them.
     configPath = ".mozilla/firefox";
 

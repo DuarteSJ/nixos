@@ -8,7 +8,6 @@
   lib,
   inline,
   baseline,
-  monitorManager,
 }: let
   toLua = lib.generators.toLua {multiline = false;};
 
@@ -118,13 +117,10 @@ in {
       end
     end'';
 
-  # Monitor status: current profile + per-output workspace mapping.
-  monitorStatus = inline monitorManager.statusAction;
-
   # Top-level program, for `extraConfig` (after the shared prelude in
   # default.nix, which defines keep() and notify()).  Runs on every config
-  # load, so it comes back after the `hyprctl reload` that monitor hotplug
-  # and nixos-rebuild switch perform (a hyprland.start handler would not).
+  # load, so it comes back after the `hyprctl reload` that nixos-rebuild
+  # switch performs (a hyprland.start handler would not).
   topLevel = ''
     -- Event handler — notify when a window marks itself urgent.
     keep(hl.on("window.urgent", function(win)

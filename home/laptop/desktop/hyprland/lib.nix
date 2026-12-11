@@ -4,26 +4,8 @@
 
   # One settings entry: hl.<keyword>(x).
   args = x: {_args = [x];};
-
-  # A configured output's static geometry, as an HL.MonitorSpec fragment
-  # (no `output` key).  Shared by the static `monitor` rules below and the
-  # runtime profile layer (monitor-manager), so both build the same spec.
-  specOf = o:
-    {inherit (o) mode position scale;}
-    // lib.optionalAttrs (o.transform != 0) {inherit (o) transform;};
 in {
-  inherit args inline specOf;
-
-  # Configured output -> hl monitor _args table.  Static geometry only; the
-  # runtime profile layer (monitor-manager) overrides this where it needs to.
-  mkMonitor = m:
-    args ({
-        output =
-          if m.description != null
-          then "desc:${m.description}"
-          else m.name;
-      }
-      // specOf m);
+  inherit args inline;
 
   # Key spec builders.
   modKey = key: inline ''mainMod .. " + ${key}"'';

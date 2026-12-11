@@ -15,7 +15,7 @@ PanelWindow {
 
     // Suspend and hibernate lock on their own (hypridle locks before every
     // sleep, see hypridle.nix), lock is the shell's own (LockScreen.qml), and
-    // logout uses the Lua dispatcher Hyprland 0.55 expects.  `words` are
+    // logout uses the Lua dispatcher the Lua-config Hyprland expects.  `words` are
     // what typing matches against.
     readonly property var actions: [
         { icon: "lock",               label: "lock",      needsConfirm: false, words: ["lock"],
