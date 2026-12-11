@@ -4,6 +4,7 @@ _: {
   time.hardwareClockInLocalTime = true;
 
   boot.loader = {
+    timeout = 15;
     efi.canTouchEfiVariables = true;
     grub = {
       enable = true;
