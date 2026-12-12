@@ -37,9 +37,7 @@ in {
     };
 
     enabledExtensions = with spicePkgs.extensions; [
-      adblock
       shuffle
-      keyboardShortcut
       loopyLoop
     ];
 
