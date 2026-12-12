@@ -17,7 +17,7 @@
       navigate = true;
       side-by-side = true;
       line-numbers = true;
-      syntax-theme = config.colorScheme.batTheme;
+      syntax-theme = config.colorScheme.deltaTheme;
     };
     enableGitIntegration = true;
   };

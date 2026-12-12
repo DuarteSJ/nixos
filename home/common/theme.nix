@@ -8,8 +8,8 @@
   schemeType = types.submodule {
     options = {
       palette = mkOption {type = types.attrsOf types.str;};
-      batTheme = mkOption {
-        description = "bat/delta syntax-theme name for this scheme (must be a theme bat ships or knows; e.g. \"Nord\", \"ansi\").";
+      deltaTheme = mkOption {
+        description = "delta (git pager) syntax-theme name for this scheme. delta uses bat's built-in themes, e.g. \"Nord\", \"ansi\"; `delta --list-syntax-themes` lists them.";
         type = types.str;
         default = "ansi";
       };
@@ -27,7 +27,7 @@
 
   builtinSchemes = {
     nord = {
-      batTheme = "Nord";
+      deltaTheme = "Nord";
       nvf = {name = "nord";};
       palette = {
         base00 = "2E3440";
