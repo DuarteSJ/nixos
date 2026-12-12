@@ -37,12 +37,10 @@ in {
     };
 
     enabledExtensions = with spicePkgs.extensions; [
-      shuffle
       loopyLoop
     ];
 
     enabledCustomApps = with spicePkgs.apps; [
-      newReleases
       lyricsPlus
     ];
   };
