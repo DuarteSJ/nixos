@@ -8,7 +8,7 @@ import qs.wallpaper
 
 // What the lock screen shows (LockScreen.qml puts one on every monitor),
 // in the session menu's style: the wallpaper's water (../wallpaper/
-// Water.qml), dimmed, which a click ripples; a thin clock with the date in
+// Water.qml), dimmed; a thin clock with the date in
 // accent, a password pill, the battery in the corner and, while Spotify
 // has a track, a now-playing card with controls.
 //
@@ -32,7 +32,7 @@ Item {
     }
 
     // ── background ──────────────────────────────────────────────────────
-    Water { id: water; anchors.fill: parent; still: Shell.wallpaperStatic }
+    Water { anchors.fill: parent; still: Shell.wallpaperStatic }
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
@@ -41,11 +41,9 @@ Item {
         }
     }
 
-    // Clicking anywhere ripples the water and gives the keyboard back to
-    // the pill.
+    // Clicking anywhere gives the keyboard back to the pill.
     MouseArea {
         anchors.fill: parent
-        onPressed: m => water.ripple(m.x, m.y, 1.0)
         onClicked: input.forceActiveFocus()
     }
 
