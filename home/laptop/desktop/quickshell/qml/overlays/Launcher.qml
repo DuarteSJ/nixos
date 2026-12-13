@@ -84,12 +84,13 @@ PanelWindow {
     property bool mapped: false      // until the closing slide has left the screen
     property bool dropped: false
     property bool entering: false    // rows created now cascade in
+    property var lastMouse: null     // scene pos of last hover event over a row
     Connections {
         target: Shell
         function onLauncherOpenChanged() {
             if (Shell.launcherOpen) {
                 launcher.entering = true; enterWindow.restart();
-                launcher.query = ""; input.text = ""; launcher.selected = 0;
+                launcher.query = ""; input.text = ""; launcher.selected = 0; launcher.lastMouse = null;
                 launcher.mapped = true;
                 slide.duration = 160; slide.easing.type = Easing.OutBack; slide.easing.overshoot = 1.3;
                 fade.duration = 80; fade.easing.type = Easing.Linear;
@@ -318,7 +319,15 @@ PanelWindow {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onEntered: launcher.selected = row.index
+                    // Only a real pointer move selects: rows re-filtering or
+                    // sliding under a still cursor send hover events too.
+                    onPositionChanged: mouse => {
+                        const p = mapToItem(null, mouse.x, mouse.y);
+                        const last = launcher.lastMouse;
+                        launcher.lastMouse = p;
+                        if (last && (last.x !== p.x || last.y !== p.y))
+                            launcher.selected = row.index;
+                    }
                     onClicked: launcher.launch(row.modelData)
                 }
             }
