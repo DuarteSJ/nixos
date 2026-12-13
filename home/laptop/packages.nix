@@ -114,5 +114,6 @@
     ])
     ++ [
       inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
+      (pkgs.callPackage ./pkgs/discord-phoenix.nix {})
     ];
 }
