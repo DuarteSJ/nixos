@@ -130,6 +130,14 @@ in {
       notify({ u = "low" }, "Attention", who .. " needs attention")
     end))
 
+    -- Launch Spotify when special:music is created empty (replaces the
+    -- deprecated on_created_empty workspace rule).
+    keep(hl.on("workspace.created", function(ws)
+      if ws and ws.name == "special:music" and ws.is_empty then
+        hl.exec_cmd("spotify")
+      end
+    end))
+
     -- Workspace peek (Shell.qml): Super down/up as custom events.  From the
     -- raw key event rather than Super_L/Super_R release binds: since the
     -- 0.57 keybind rewrite those miss the release after a Super+key bind
