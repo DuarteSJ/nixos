@@ -13,6 +13,7 @@
       statix
       mcp-nixos
       ffmpeg
+      yt-dlp
       swayimg
       mpv
       usbutils
