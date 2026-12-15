@@ -236,12 +236,12 @@ in {
       ];
 
       window_rule = map args [
-        # Spotify reports its class as lowercase "spotify" (verified against
-        # a live window via `hyprctl clients`); the first letter is bracketed
-        # in case a future build capitalises it.  One rule, several effects.
+        # Spotifast's Wayland app_id is "spotifast" (its .desktop
+        # StartupWMClass; only Flatpak builds use rocks.spotifast.Spotifast).
+        # One rule, several effects.
         {
-          name = "spotify-panel";
-          match = {class = "^[Ss]potify$";};
+          name = "spotifast-panel";
+          match = {class = "^spotifast$";};
           float = true;
           size = "55% 65%";
           center = true;

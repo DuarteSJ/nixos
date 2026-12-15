@@ -9,9 +9,9 @@
 }: let
   inherit (helpers) inline modKey modShiftKey bareKey exec focusDir swapDir focusWs moveToWs moveToSpecial toggleSpecial resizeBy kb kbo;
   inherit (scripts) toggleMic;
-  # Media keys: Spotify while it runs, else whatever player there is.  Bare
+  # Media keys: Spotifast while it runs, else whatever player there is.  Bare
   # `playerctl` takes the first player, often a browser tab (WhatsApp Web).
-  media = "playerctl --player=spotify,%any";
+  media = "playerctl --player=spotifast,%any";
   inherit (luaActions) animToggle incGaps decGaps cursorZoom cycleLayout cycleWindowMode;
 
   # 1..10 → keys 1..9,0; SUPER+N focus, SUPER+SHIFT+N move

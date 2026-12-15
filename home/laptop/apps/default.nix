@@ -1,6 +1,6 @@
 {...}: {
   imports = [
-    ./spicetify.nix
+    ./spotifast.nix
     ./firefox.nix
     ./zathura.nix
   ];

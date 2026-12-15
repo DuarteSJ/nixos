@@ -9,7 +9,7 @@ import qs.wallpaper
 // What the lock screen shows (LockScreen.qml puts one on every monitor),
 // in the session menu's style: the wallpaper's water (../wallpaper/
 // Water.qml), dimmed; a thin clock with the date in
-// accent, a password pill, the battery in the corner and, while Spotify
+// accent, a password pill, the battery in the corner and, while Spotifast
 // has a track, a now-playing card with controls.
 //
 // Type the password and Enter.  Each character pops in as a dot; while
@@ -242,7 +242,7 @@ Item {
 
         // ── now playing ─────────────────────────────────────────────────
         readonly property var player: Mpris.players.values.find(p =>
-            p.identity.toLowerCase().includes("spotify") || p.dbusName.toLowerCase().includes("spotify")) ?? null
+            p.identity.toLowerCase().includes("spotifast") || p.dbusName.toLowerCase().includes("spotifast")) ?? null
 
         Rectangle {
             id: card

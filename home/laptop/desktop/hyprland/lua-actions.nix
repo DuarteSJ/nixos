@@ -130,11 +130,11 @@ in {
       notify({ u = "low" }, "Attention", who .. " needs attention")
     end))
 
-    -- Launch Spotify when special:music is created empty (replaces the
+    -- Launch Spotifast when special:music is created empty (replaces the
     -- deprecated on_created_empty workspace rule).
     keep(hl.on("workspace.created", function(ws)
       if ws and ws.name == "special:music" and ws.is_empty then
-        hl.exec_cmd("spotify")
+        hl.exec_cmd("spotifast")
       end
     end))
 
