@@ -36,10 +36,6 @@
   # special workspaces: SUPER+key toggles, SUPER+SHIFT+key moves window there.
   specialWs = [
     {
-      key = "comma";
-      name = "music";
-    }
-    {
       key = "m";
       name = "scratch";
     }

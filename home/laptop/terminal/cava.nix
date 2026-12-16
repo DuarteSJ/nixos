@@ -17,7 +17,7 @@ in {
       # Default is 'noncurses'.
       output.method = "ncurses";
 
-      color.foreground = "'#${colors.base0C}'"; # nord8 - bright ice blue
+      color.foreground = "'#${config.colorScheme.accent}'"; # the scheme's UI accent
     };
   };
 }

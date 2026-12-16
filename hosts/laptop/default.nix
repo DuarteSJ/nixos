@@ -26,6 +26,15 @@
   services.oo7.enable = true;
   security.pam.services.login.oo7.enable = true;
 
+  # Spotifast's Soloist player (home/laptop/apps/spotifast.nix) is a binary
+  # Spotify ships for generic glibc distros; the built-in librespot player
+  # gets its audio keys refused.  It needs a real /lib64 loader plus
+  # libatomic (gcc lib) and dlopens libpulse to play.
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [stdenv.cc.cc.lib libpulseaudio];
+  };
+
   # (OpenVPN comes via the NetworkManager plugin in network.nix.)
   environment.systemPackages = [pkgs.android-tools];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";

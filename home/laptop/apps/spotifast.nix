@@ -2,10 +2,24 @@
 # official client.  Needs Premium and a one-time Client ID paste in-app.
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
   c = config.colorScheme.palette;
+  inherit (config.colorScheme) accent;
+
+  # Spotifast's built-in palettes (its Nord, its Omarchy template) are
+  # background/text mixes; doing the same here keeps every layer in step
+  # with the scheme instead of snapping to the nearest base16 slot.
+  # mix "2E3440" "D8DEE9" 0.5 == "838995".
+  mix = a: b: t: let
+    ch = h: i: lib.fromHexString (builtins.substring (i * 2) 2 h);
+    hex = n: lib.fixedWidthString 2 "0" (lib.toLower (lib.toHexString n));
+    one = i: hex (builtins.floor (ch a i + (ch b i - ch a i) * t + 0.5));
+  in
+    lib.concatMapStrings one [0 1 2];
+  fg = t: "#${mix c.base00 c.base05 t}";
 in {
   home.packages = [pkgs.spotifast];
 
@@ -19,21 +33,19 @@ in {
       base = "dark";
       colors = {
         window = "#${c.base00}";
-        panel = "#${c.base01}";
-        surface = "#${c.base01}";
-        surface_hover = "#${c.base02}";
-        surface_active = "#${c.base02}";
-        outline = "#${c.base03}";
+        panel = fg 0.03;
+        surface = fg 0.08;
+        surface_hover = fg 0.12;
+        surface_active = fg 0.18;
+        outline = fg 0.2;
         text = "#${c.base05}";
-        secondary = "#${c.base04}";
-        dim = "#${c.base03}";
-        accent = "#${c.base0C}";
-        accent_hover = "#${c.base0D}";
+        secondary = fg 0.7;
+        dim = fg 0.5;
+        accent = "#${accent}";
+        accent_hover = "#${mix accent c.base05 0.15}";
         on_accent = "#${c.base00}";
         danger = "#${c.base08}";
         warning = "#${c.base0A}";
-        overlay = "#${c.base01}";
-        shadow = "#${c.base00}80";
       };
     })} "${config.xdg.configHome}/spotifast/themes/nix.json"
   '';

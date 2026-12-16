@@ -207,12 +207,6 @@ in {
           action = "move";
         }
         {
-          fingers = 3;
-          direction = "vertical";
-          action = "special";
-          workspace_name = "music";
-        }
-        {
           fingers = 2;
           direction = "pinch";
           mods = "SUPER";
@@ -236,19 +230,6 @@ in {
       ];
 
       window_rule = map args [
-        # Spotifast's Wayland app_id is "spotifast" (its .desktop
-        # StartupWMClass; only Flatpak builds use rocks.spotifast.Spotifast).
-        # One rule, several effects.
-        {
-          name = "spotifast-panel";
-          match = {class = "^spotifast$";};
-          float = true;
-          size = "55% 65%";
-          center = true;
-          # Deliberately heavy, unlike vars.rounding: this is a floating
-          # media panel, not a tiled surface.  One site, so no token.
-          rounding = 20;
-        }
         # Deny focus to XWayland phantom surfaces so
         # they can't steal focus from the active window.
         {

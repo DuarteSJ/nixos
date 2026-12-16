@@ -10,7 +10,7 @@
         home/laptop/desktop/hyprland/default.nix.)
 
         Anything nested INSIDE a surface (the launcher's inner boxes, the
-        dashboard's tiles, the Spotifast panel) is a local aesthetic choice and
+        dashboard's tiles) is a local aesthetic choice and
         is hardcoded at its single use site instead.
       '';
       type = lib.types.int;
@@ -48,7 +48,7 @@
     theme = lib.mkOption {
       description = "Active color scheme: a key of `themes` (see theme.nix).";
       type = lib.types.str;
-      default = "nord";
+      default = "nord-dark";
     };
   };
 }

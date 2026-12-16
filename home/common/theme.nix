@@ -5,9 +5,14 @@
 }: let
   inherit (lib) mkOption types;
 
-  schemeType = types.submodule {
+  schemeType = types.submodule ({config, ...}: {
     options = {
       palette = mkOption {type = types.attrsOf types.str;};
+      accent = mkOption {
+        description = "UI accent (hex, no #): Quickshell, Spotifast, cava. Separate from the palette so a scheme can pick its accent without changing what base0C/base0D mean to terminals.";
+        type = types.str;
+        default = config.palette.base0C;
+      };
       deltaTheme = mkOption {
         description = "delta (git pager) syntax-theme name for this scheme. delta uses bat's built-in themes, e.g. \"Nord\", \"ansi\"; `delta --list-syntax-themes` lists them.";
         type = types.str;
@@ -23,9 +28,9 @@
         };
       };
     };
-  };
+  });
 
-  builtinSchemes = {
+  builtinSchemes = rec {
     nord = {
       deltaTheme = "Nord";
       nvf = {name = "nord";};
@@ -47,6 +52,24 @@
         base0E = "B48EAD";
         base0F = "5E81AC";
       };
+    };
+
+    # Nord after Spotifast's own Nord palette: same Polar Night base, but
+    # greyer, flatter raised layers, one step dimmer text, and frost blue
+    # (nord9) as the UI accent.  Accent colours (base08..0F) are unchanged.
+    nord-dark = {
+      inherit (nord) deltaTheme nvf;
+      accent = nord.palette.base0D;
+      palette =
+        nord.palette
+        // {
+          base01 = "333945"; # panels, status lines
+          base02 = "3C424E"; # cards, selection
+          base03 = "505662"; # borders, comments
+          base04 = "A5ABB6"; # secondary text
+          base05 = "D8DEE9"; # text
+          base06 = "E5E9F0"; # bright text
+        };
     };
   };
 in {
